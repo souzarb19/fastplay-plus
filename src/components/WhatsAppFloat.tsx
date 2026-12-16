@@ -15,10 +15,9 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar no WhatsApp"
-      className="fixed right-5 bottom-5 z-50 inline-flex items-center gap-2.5 rounded-full bg-emerald-500 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-2xl shadow-emerald-500/30 transition hover:scale-105 hover:bg-emerald-400"
+      className="fixed right-5 bottom-5 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-emerald-500 text-slate-950 shadow-xl shadow-black/40 transition hover:scale-105 hover:bg-emerald-400"
     >
       <MessageCircle className="h-5 w-5 fill-current" />
-      <span className="hidden sm:inline">Atendimento WhatsApp</span>
     </a>
   );
 }
