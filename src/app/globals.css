@@ -3,13 +3,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #07090f;
-    color: #f8fafc;
+    background-color: #000000;
+    color: #ffffff;
   }
 
   body {
-    background-color: #07090f;
-    color: #f8fafc;
+    background-color: #000000;
+    color: #ffffff;
     overflow-x: hidden;
   }
 }

@@ -20,7 +20,7 @@ const plans: Plan[] = [
     name: "Essencial",
     monthlyPrice: 39.9,
     annualPrice: 31.9,
-    description: "Ideal para quem quer TV ao vivo com qualidade e economia.",
+    description: "Canais essenciais ao vivo com ótima qualidade.",
     popular: false,
     features: [
       "Grade completa de canais essenciais",
@@ -35,7 +35,7 @@ const plans: Plan[] = [
     name: "Plus 4K",
     monthlyPrice: 69.9,
     annualPrice: 55.9,
-    description: "O favorito para esportes ao vivo, filmes e toda a família.",
+    description: "O favorito para esportes ao vivo, filmes e séries em 4K.",
     popular: true,
     features: [
       "Grade completa + esportes e cinema",
@@ -50,7 +50,7 @@ const plans: Plan[] = [
     name: "Família Max",
     monthlyPrice: 99.9,
     annualPrice: 79.9,
-    description: "Máxima liberdade para assistir em vários cômodos ao mesmo tempo.",
+    description: "Máxima liberdade para toda a família assistir junta.",
     popular: false,
     features: [
       "Todos os canais + pacotes premium",
@@ -103,7 +103,7 @@ export function PricingSection() {
       <div className="mt-8 flex items-center justify-center gap-3">
         <span
           className={`text-sm font-semibold transition ${
-            !isAnnual ? "text-white" : "text-slate-400"
+            !isAnnual ? "text-white" : "text-neutral-500"
           }`}
         >
           Mensal
@@ -113,9 +113,9 @@ export function PricingSection() {
           role="switch"
           aria-checked={isAnnual}
           onClick={() => setIsAnnual((prev) => !prev)}
-          className={`relative inline-flex h-7 w-14 items-center rounded-full border transition-colors ${
+          className={`relative inline-flex h-7 w-14 cursor-pointer items-center rounded-full border transition-colors ${
             isAnnual
-              ? "border-emerald-400 bg-emerald-500"
+              ? "border-[#e50914] bg-[#e50914]"
               : "border-white/20 bg-white/10"
           }`}
         >
@@ -127,12 +127,12 @@ export function PricingSection() {
         </button>
         <span
           className={`text-sm font-semibold transition ${
-            isAnnual ? "text-white" : "text-slate-400"
+            isAnnual ? "text-white" : "text-neutral-500"
           }`}
         >
-          Cobrança anual{" "}
-          <span className="ml-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-300">
-            Economize 20%
+          Anual{" "}
+          <span className="ml-1 rounded bg-[#e50914]/20 px-2 py-0.5 text-xs font-bold text-[#ff4d57]">
+            -20% OFF
           </span>
         </span>
       </div>
@@ -148,25 +148,25 @@ export function PricingSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className={`relative flex flex-col overflow-hidden rounded-3xl border p-8 ${
+              className={`relative flex flex-col overflow-hidden rounded-2xl border p-8 ${
                 plan.popular
-                  ? "z-10 border-emerald-400 bg-[#0d1422] shadow-2xl shadow-emerald-500/15 lg:-my-6 lg:py-12"
-                  : "border-white/10 bg-[#0b101b]/90"
+                  ? "z-10 border-[#e50914] bg-[#121216] shadow-2xl shadow-red-950/30 lg:-my-6 lg:py-12"
+                  : "border-white/10 bg-[#0b0b0e]"
               }`}
             >
               {plan.popular && (
-                <div className="absolute top-0 right-0 inline-flex items-center gap-1 rounded-bl-2xl bg-emerald-400 px-4 py-1.5 text-xs font-extrabold tracking-wide text-slate-950">
+                <div className="absolute top-0 right-0 inline-flex items-center gap-1 rounded-bl-xl bg-[#e50914] px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-white">
                   <Star className="h-3.5 w-3.5 fill-current" />
                   Popular
                 </div>
               )}
 
-              <p className="text-center text-xs font-bold tracking-widest text-slate-400 uppercase">
+              <p className="text-center text-xs font-bold tracking-[0.2em] text-neutral-400 uppercase">
                 {plan.name}
               </p>
 
               <div className="mt-5 flex items-baseline justify-center gap-1">
-                <span className="text-base font-semibold text-slate-400">R$</span>
+                <span className="text-base font-semibold text-neutral-400">R$</span>
                 <motion.span
                   key={`${plan.name}-${isAnnual}`}
                   initial={{ opacity: 0, y: -8 }}
@@ -176,19 +176,19 @@ export function PricingSection() {
                 >
                   {formatPrice(price)}
                 </motion.span>
-                <span className="text-sm text-slate-400">/mês</span>
+                <span className="text-sm text-neutral-400">/mês</span>
               </div>
 
-              <p className="mt-2 text-center text-xs text-slate-500">
+              <p className="mt-2 text-center text-xs text-neutral-500">
                 {isAnnual ? "cobrado anualmente" : "cobrado mensalmente"}
               </p>
 
-              <p className="mt-4 text-center text-sm text-slate-400">{plan.description}</p>
+              <p className="mt-4 text-center text-sm text-neutral-400">{plan.description}</p>
 
               <ul className="mt-8 flex-1 space-y-3.5 border-t border-white/10 pt-6">
                 {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3 text-sm text-slate-300">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <li key={feature} className="flex items-start gap-3 text-sm text-neutral-300">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#e50914]" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -197,10 +197,10 @@ export function PricingSection() {
               <button
                 type="button"
                 onClick={() => setSelectedPlan(plan)}
-                className={`mt-8 inline-flex cursor-pointer items-center justify-center rounded-xl px-6 py-3.5 text-sm font-bold transition ${
+                className={`mt-8 inline-flex cursor-pointer items-center justify-center rounded-lg px-6 py-3.5 text-sm font-bold transition ${
                   plan.popular
-                    ? "bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400"
-                    : "border border-white/15 bg-white/5 text-white hover:bg-white/15"
+                    ? "bg-[#e50914] text-white hover:bg-[#f6121d]"
+                    : "bg-white/10 text-white hover:bg-white/20"
                 }`}
               >
                 Assinar {plan.name}
@@ -210,14 +210,14 @@ export function PricingSection() {
         })}
       </div>
 
-      {/* Pre-Checkout Qualification Modal */}
+      {/* Pre-Checkout Modal */}
       <AnimatePresence>
         {selectedPlan && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
             onClick={() => setSelectedPlan(null)}
           >
             <motion.div
@@ -225,18 +225,18 @@ export function PricingSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 16 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md rounded-3xl border border-white/15 bg-[#0b101b] p-6 shadow-2xl sm:p-8"
+              className="relative w-full max-w-md rounded-2xl border border-white/15 bg-[#121216] p-6 shadow-2xl sm:p-8"
             >
               <button
                 type="button"
                 onClick={() => setSelectedPlan(null)}
                 aria-label="Fechar"
-                className="absolute top-5 right-5 rounded-lg p-1.5 text-slate-400 transition hover:bg-white/10 hover:text-white"
+                className="absolute top-5 right-5 rounded-lg p-1.5 text-neutral-400 transition hover:bg-white/10 hover:text-white"
               >
                 <X className="h-5 w-5" />
               </button>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">
+              <span className="inline-flex items-center gap-1.5 rounded bg-[#e50914]/20 px-2.5 py-1 text-xs font-bold text-[#ff4d57]">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Ativação em até 5 minutos
               </span>
@@ -244,19 +244,19 @@ export function PricingSection() {
               <h3 className="mt-4 text-2xl font-extrabold text-white">
                 Plano {selectedPlan.name}
               </h3>
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-neutral-400">
                 R${" "}
                 {formatPrice(
                   isAnnual ? selectedPlan.annualPrice : selectedPlan.monthlyPrice
                 )}
-                /mês ({isAnnual ? "Cobrança anual · 20% OFF" : "Cobrança mensal"})
+                /mês ({isAnnual ? "Anual · 20% OFF" : "Mensal"})
               </p>
 
               <form onSubmit={handleCheckoutSubmit} className="mt-6 space-y-5">
                 <div>
                   <label
                     htmlFor="customer-name"
-                    className="block text-xs font-semibold tracking-wider text-slate-300 uppercase"
+                    className="block text-xs font-semibold tracking-wider text-neutral-300 uppercase"
                   >
                     Seu nome
                   </label>
@@ -267,12 +267,12 @@ export function PricingSection() {
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Ex.: Lucas Silva"
-                    className="mt-2 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-emerald-400"
+                    className="mt-2 w-full rounded-lg border border-white/15 bg-black/50 px-4 py-3 text-sm text-white placeholder-neutral-500 outline-none focus:border-[#e50914]"
                   />
                 </div>
 
                 <div>
-                  <span className="block text-xs font-semibold tracking-wider text-slate-300 uppercase">
+                  <span className="block text-xs font-semibold tracking-wider text-neutral-300 uppercase">
                     Onde você vai assistir?
                   </span>
                   <div className="mt-2 grid grid-cols-2 gap-2.5">
@@ -283,10 +283,10 @@ export function PricingSection() {
                           key={opt.id}
                           type="button"
                           onClick={() => setSelectedDevice(opt.id)}
-                          className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition ${
+                          className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2.5 text-left text-xs font-semibold transition ${
                             active
-                              ? "border-emerald-400 bg-emerald-500/15 text-emerald-300"
-                              : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25"
+                              ? "border-[#e50914] bg-[#e50914]/15 text-white"
+                              : "border-white/10 bg-white/[0.03] text-neutral-400 hover:border-white/25"
                           }`}
                         >
                           <opt.icon className="h-4 w-4 shrink-0" />
@@ -299,7 +299,7 @@ export function PricingSection() {
 
                 <button
                   type="submit"
-                  className="w-full cursor-pointer rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-400"
+                  className="w-full cursor-pointer rounded-lg bg-[#e50914] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#f6121d]"
                 >
                   Continuar para o WhatsApp
                 </button>

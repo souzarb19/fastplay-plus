@@ -1,5 +1,6 @@
 import {
   Headphones,
+  Info,
   Laptop,
   Monitor,
   Play,
@@ -56,20 +57,19 @@ const devices = [
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#06080d] text-slate-100">
-      {/* Minimal Header */}
-      <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#06080d]/80 backdrop-blur-xl">
+    <div className="min-h-screen bg-black text-white">
+      {/* Streaming Top Navbar */}
+      <header className="fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-black/90 via-black/60 to-transparent backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <a href="#" className="flex items-center gap-2.5 text-lg font-bold tracking-tight">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500 text-slate-950">
-              <Play className="h-4 w-4 fill-current" />
-            </span>
-            <span>
-              FastPlay<span className="text-emerald-400">+</span>
-            </span>
+          <a
+            href="#"
+            className="flex items-center gap-1.5 text-xl font-black tracking-tighter uppercase"
+          >
+            <span className="text-white">FASTPLAY</span>
+            <span className="text-[#e50914]">+</span>
           </a>
 
-          <nav className="hidden items-center gap-8 text-sm text-slate-400 md:flex">
+          <nav className="hidden items-center gap-8 text-sm font-medium text-neutral-300 md:flex">
             <a href="#catalogo" className="transition hover:text-white">
               Catálogo
             </a>
@@ -86,72 +86,81 @@ export default function Home() {
 
           <a
             href="#planos"
-            className="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-slate-200"
+            className="rounded-md bg-[#e50914] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#f6121d]"
           >
-            Ver Planos
+            Assinar
           </a>
         </div>
       </header>
 
       <main>
-        {/* Clean Hero with Trailer Cuts Background */}
-        <section className="relative overflow-hidden pt-28 pb-32 sm:pt-36 sm:pb-40">
+        {/* Full-Screen Cinematic Streaming Hero */}
+        <section className="relative flex min-h-[88vh] items-center overflow-hidden pt-24 pb-20">
           <HeroVideoBackground />
 
-          <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
-            <ScrollReveal delay={0.05}>
-              <p className="mb-5 text-xs font-semibold tracking-[0.2em] text-emerald-400 uppercase">
-                TV por Internet 100% Legalizada
-              </p>
-            </ScrollReveal>
+          <div className="relative z-10 mx-auto w-full max-w-6xl px-6">
+            <div className="max-w-2xl">
+              <ScrollReveal delay={0.05}>
+                <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-bold tracking-wider uppercase">
+                  <span className="rounded bg-[#e50914] px-2 py-0.5 text-white">
+                    AO VIVO
+                  </span>
+                  <span className="rounded border border-white/25 bg-black/50 px-2 py-0.5 text-neutral-200">
+                    4K HDR
+                  </span>
+                  <span className="text-neutral-300">100% Legalizado · Sem Fidelidade</span>
+                </div>
+              </ScrollReveal>
 
-            <ScrollReveal delay={0.12}>
-              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl sm:leading-[1.08]">
-                TV ao vivo em 4K,{" "}
-                <span className="text-slate-400">sem cabos e sem travamentos.</span>
-              </h1>
-            </ScrollReveal>
+              <ScrollReveal delay={0.12}>
+                <h1 className="text-4xl font-black tracking-tight text-white sm:text-6xl sm:leading-[1.06]">
+                  Filmes, séries e TV ao vivo{" "}
+                  <span className="text-neutral-300">em um só lugar.</span>
+                </h1>
+              </ScrollReveal>
 
-            <ScrollReveal delay={0.2}>
-              <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
-                Canais ao vivo, esportes, filmes e séries na sua Smart TV, celular ou computador.
-                Ativação em 5 minutos e zero fidelidade.
-              </p>
-            </ScrollReveal>
+              <ScrollReveal delay={0.2}>
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-300 sm:text-lg">
+                  Assista na sua Smart TV, celular, Fire Stick ou computador com estabilidade
+                  real e ativação em até 5 minutos. Cancele quando quiser.
+                </p>
+              </ScrollReveal>
 
-            <ScrollReveal delay={0.28}>
-              <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <a
-                  href="#planos"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-7 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-emerald-400 sm:w-auto"
-                >
-                  <Play className="h-4 w-4 fill-current" />
-                  Escolher plano
-                </a>
-                <a
-                  href={getWhatsAppLink()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/10 sm:w-auto"
-                >
-                  Falar no WhatsApp
-                </a>
-              </div>
-            </ScrollReveal>
+              <ScrollReveal delay={0.28}>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <a
+                    href="#planos"
+                    className="inline-flex items-center justify-center gap-2.5 rounded-md bg-[#e50914] px-8 py-4 text-base font-bold text-white transition hover:bg-[#f6121d]"
+                  >
+                    <Play className="h-5 w-5 fill-current" />
+                    Assinar Agora
+                  </a>
+                  <a
+                    href="#catalogo"
+                    className="inline-flex items-center justify-center gap-2 rounded-md bg-white/15 px-7 py-4 text-base font-semibold text-white backdrop-blur-md transition hover:bg-white/25"
+                  >
+                    <Info className="h-5 w-5" />
+                    Explorar Catálogo
+                  </a>
+                </div>
+              </ScrollReveal>
+            </div>
           </div>
         </section>
 
         {/* Interactive Image Accordion */}
-        <section id="catalogo" className="border-t border-white/[0.06] py-24 sm:py-28">
+        <section id="catalogo" className="border-t border-white/10 py-20 sm:py-24">
           <div className="mx-auto max-w-6xl px-6">
             <ScrollReveal>
-              <div className="mx-auto mb-14 max-w-xl text-center">
-                <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  Tudo o que você gosta, em um só lugar
-                </h2>
-                <p className="mt-3 text-sm text-slate-400 sm:text-base">
-                  Passe o mouse ou toque para explorar as categorias.
-                </p>
+              <div className="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                <div>
+                  <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                    Explore por categoria
+                  </h2>
+                  <p className="mt-1 text-sm text-neutral-400">
+                    Passe o mouse ou toque para descobrir o que está disponível.
+                  </p>
+                </div>
               </div>
             </ScrollReveal>
 
@@ -161,16 +170,19 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Minimalist Benefits & Devices */}
-        <section className="border-t border-white/[0.06] py-24 sm:py-28">
+        {/* Funnel: Trending Posters, 3 Steps, Comparison & Testimonials */}
+        <FunnelSections />
+
+        {/* Benefits & Devices */}
+        <section className="border-t border-white/10 py-24">
           <div className="mx-auto max-w-6xl px-6">
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
               {benefits.map((item, idx) => (
                 <ScrollReveal key={item.title} delay={idx * 0.06}>
                   <div>
-                    <item.icon className="mb-4 h-6 w-6 text-emerald-400" />
-                    <h3 className="text-base font-semibold text-white">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                    <item.icon className="mb-4 h-6 w-6 text-[#e50914]" />
+                    <h3 className="text-base font-bold text-white">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-400">
                       {item.description}
                     </p>
                   </div>
@@ -178,19 +190,19 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="mt-20 border-t border-white/[0.06] pt-16">
+            <div className="mt-20 border-t border-white/10 pt-16">
               <ScrollReveal>
-                <p className="text-center text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">
-                  Compatível com seus dispositivos
+                <p className="text-center text-xs font-bold tracking-[0.2em] text-neutral-500 uppercase">
+                  Assista onde quiser
                 </p>
               </ScrollReveal>
               <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
                 {devices.map((device, idx) => (
                   <ScrollReveal key={device.name} delay={idx * 0.05}>
                     <div className="flex flex-col items-center text-center">
-                      <device.icon className="mb-3 h-6 w-6 text-slate-300" />
+                      <device.icon className="mb-3 h-6 w-6 text-neutral-300" />
                       <p className="text-sm font-semibold text-white">{device.name}</p>
-                      <p className="mt-1 text-xs text-slate-500">{device.detail}</p>
+                      <p className="mt-1 text-xs text-neutral-500">{device.detail}</p>
                     </div>
                   </ScrollReveal>
                 ))}
@@ -199,18 +211,15 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Funnel: Comparison, 3 Steps & Testimonials */}
-        <FunnelSections />
-
         {/* Pricing Plans */}
-        <section id="planos" className="border-t border-white/[0.06] py-24 sm:py-28">
+        <section id="planos" className="border-t border-white/10 py-24">
           <div className="mx-auto max-w-6xl px-6">
             <ScrollReveal>
               <div className="mx-auto max-w-xl text-center">
                 <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  Planos simples e transparentes
+                  Escolha o plano ideal para você
                 </h2>
-                <p className="mt-3 text-sm text-slate-400 sm:text-base">
+                <p className="mt-3 text-sm text-neutral-400 sm:text-base">
                   Ativação imediata, suporte dedicado e garantia de 7 dias.
                 </p>
               </div>
@@ -221,7 +230,7 @@ export default function Home() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="border-t border-white/[0.06] py-24 sm:py-28">
+        <section id="faq" className="border-t border-white/10 py-24">
           <div className="mx-auto max-w-6xl px-6">
             <ScrollReveal>
               <div className="mx-auto mb-12 max-w-xl text-center">
@@ -236,23 +245,23 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Clean Final CTA */}
-        <section className="border-t border-white/[0.06] py-24 text-center">
+        {/* Final CTA */}
+        <section className="border-t border-white/10 py-24 text-center">
           <div className="mx-auto max-w-2xl px-6">
             <ScrollReveal>
-              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-4xl">
-                Pronto para dar o play?
+              <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                Pronto para assistir?
               </h2>
-              <p className="mt-4 text-sm text-slate-400 sm:text-base">
-                Fale com nossa equipe no WhatsApp e comece a assistir em minutos.
+              <p className="mt-4 text-sm text-neutral-400 sm:text-base">
+                Fale com nossa equipe no WhatsApp e ative seu acesso em poucos minutos.
               </p>
               <a
                 href={getWhatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-7 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+                className="mt-8 inline-flex items-center justify-center gap-2 rounded-md bg-[#e50914] px-8 py-4 text-base font-bold text-white transition hover:bg-[#f6121d]"
               >
-                <Play className="h-4 w-4 fill-current" />
+                <Play className="h-5 w-5 fill-current" />
                 Começar agora
               </a>
             </ScrollReveal>
@@ -260,11 +269,11 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Minimal Footer */}
-      <footer className="border-t border-white/[0.06] py-10 text-center text-xs text-slate-500">
+      {/* Footer */}
+      <footer className="border-t border-white/10 py-10 text-center text-xs text-neutral-500">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="font-medium text-slate-400">
-            FastPlay<span className="text-emerald-400">+</span> · TV por Internet Legalizada
+          <p className="font-bold tracking-tight text-neutral-300 uppercase">
+            FASTPLAY<span className="text-[#e50914]">+</span> · TV por Internet Legalizada
           </p>
           <p className="mt-2">© {new Date().getFullYear()} FastPlay+. Todos os direitos reservados.</p>
         </div>

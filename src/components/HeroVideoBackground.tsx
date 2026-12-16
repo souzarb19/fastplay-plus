@@ -49,14 +49,16 @@ export function HeroVideoBackground() {
             preload="auto"
             poster={clip.poster}
             className={`absolute inset-0 h-full w-full scale-105 object-cover transition-opacity duration-1000 ${
-              isActive ? "opacity-40" : "opacity-0"
+              isActive ? "opacity-55" : "opacity-0"
             }`}
           >
             <source src={clip.src} type="video/mp4" />
           </video>
         );
       })}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#06080d]/70 via-[#06080d]/55 to-[#06080d]" />
+      {/* Streaming-style left + bottom cinema vignette */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/60" />
     </div>
   );
 }
