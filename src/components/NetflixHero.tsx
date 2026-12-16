@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play, VolumeX } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -301,51 +301,62 @@ const categories: CategoryKey[] = [
 export function NetflixHero() {
   const [activeCategory, setActiveCategory] = useState<CategoryKey>("Em Alta");
   const items = catalogByCategory[activeCategory];
-  const [activeItem, setActiveItem] = useState<MediaItem>(items[0]);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const railRef = useRef<HTMLDivElement>(null);
 
+  const activeItem = items[activeIndex] ?? items[0];
+
+  // Auto-rotate hero background every 5 seconds (pauses while hovering any card)
+  useEffect(() => {
+    if (hoveredId !== null) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % items.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [hoveredId, items.length]);
+
   function handleCategoryChange(cat: CategoryKey) {
     setActiveCategory(cat);
-    setActiveItem(catalogByCategory[cat][0]);
+    setActiveIndex(0);
     setHoveredId(null);
     railRef.current?.scrollTo({ left: 0, behavior: "smooth" });
   }
 
   function scrollRail(direction: "left" | "right") {
     if (!railRef.current) return;
-    const amount = direction === "left" ? -380 : 380;
+    const amount = direction === "left" ? -480 : 480;
     railRef.current.scrollBy({ left: amount, behavior: "smooth" });
   }
 
   return (
-    <section className="relative flex min-h-screen flex-col justify-between overflow-hidden pt-28 pb-14">
-      {/* Stretched High-Contrast Dynamic Backdrop with Cinema Gradient */}
+    <section className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden pt-28 pb-12">
+      {/* Full-Bleed Auto-Rotating High-Contrast Backdrop */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-black">
         <AnimatePresence mode="sync">
           <motion.img
             key={activeItem.image}
             src={activeItem.image}
             alt={activeItem.title}
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 0.88, scale: 1.01 }}
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 0.9, scale: 1.01 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.65, ease: "easeOut" }}
-            className="absolute inset-0 h-full w-full object-cover object-center contrast-[1.18] saturate-[1.18] brightness-[0.95]"
+            transition={{ duration: 0.85, ease: "easeOut" }}
+            className="absolute inset-0 h-full w-full object-cover object-center contrast-[1.2] saturate-[1.2]"
           />
         </AnimatePresence>
 
-        {/* Directional Cinema Gradients (keeps right side vivid while text stays sharp) */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-black/45" />
+        {/* Directional Cinema Gradients (strong left readability, vivid right showcase) */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/55 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-black/40" />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(229,9,20,0.16),transparent_50%)]"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(229,9,20,0.16),transparent_45%)]"
         />
       </div>
 
-      {/* Main Hero Copy — Stretched Wide Container */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-[1600px] px-6 py-10 lg:px-14">
+      {/* Main Hero Copy — Far Left Edge-Aligned (Full Width, No Centering Cap) */}
+      <div className="relative z-10 my-auto w-full px-6 py-10 sm:px-10 lg:px-14">
         <div className="max-w-2xl">
           <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-bold tracking-wider uppercase">
             <span className="rounded bg-[#e50914] px-2.5 py-0.5 text-white shadow-sm">
@@ -386,19 +397,36 @@ export function NetflixHero() {
             </a>
           </div>
 
-          {/* Active preview indicator */}
-          <div className="mt-6 flex items-center gap-2 text-xs text-neutral-300 drop-shadow">
-            <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[#e50914]" />
-            <span>
-              Em destaque: <strong className="text-white">{activeItem.title}</strong> ·{" "}
-              {activeItem.meta}
-            </span>
+          {/* Active preview indicator + progress dots */}
+          <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-neutral-200 drop-shadow">
+            <div className="flex items-center gap-2">
+              <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[#e50914]" />
+              <span>
+                Em destaque: <strong className="text-white">{activeItem.title}</strong> ·{" "}
+                {activeItem.meta}
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              {items.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`Ver ${item.title}`}
+                  className={`h-1.5 cursor-pointer rounded-full transition-all ${
+                    idx === activeIndex
+                      ? "w-6 bg-[#e50914]"
+                      : "w-1.5 bg-white/35 hover:bg-white/70"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Expanded Netflix-Style Category Menu & Larger Hover-Play Cards */}
-      <div className="relative z-10 mx-auto mt-8 w-full max-w-[1600px] px-6 lg:px-14">
+      {/* Full-Width Netflix-Style Menu & MUCH Larger Hover-Play Cards */}
+      <div className="relative z-10 mt-6 w-full px-6 sm:px-10 lg:px-14">
         {/* Category Tabs + Rail Controls */}
         <div className="mb-5 flex items-center justify-between gap-4 border-b border-white/15 pb-3.5">
           <div className="flex items-center gap-7 overflow-x-auto">
@@ -430,28 +458,28 @@ export function NetflixHero() {
               type="button"
               onClick={() => scrollRail("left")}
               aria-label="Anterior"
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur-sm transition hover:border-white/40 hover:bg-white/15"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-sm transition hover:border-white/50 hover:bg-white/15"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-5 w-5" />
             </button>
             <button
               type="button"
               onClick={() => scrollRail("right")}
               aria-label="Próximo"
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur-sm transition hover:border-white/40 hover:bg-white/15"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-sm transition hover:border-white/50 hover:bg-white/15"
             >
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-5 w-5" />
             </button>
           </div>
         </div>
 
-        {/* Bigger Cards Rail with Instant Auto-Play Video on Hover */}
+        {/* Large Showcase Cards Rail with Auto-Play Video on Hover */}
         <div
           ref={railRef}
-          className="flex gap-4 overflow-x-auto pt-2 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-5 overflow-x-auto pt-3 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {items.map((item) => {
-            const isSelected = activeItem.id === item.id;
+          {items.map((item, idx) => {
+            const isSelected = idx === activeIndex;
             const isHovered = hoveredId === item.id;
 
             return (
@@ -460,31 +488,31 @@ export function NetflixHero() {
                 role="button"
                 tabIndex={0}
                 onMouseEnter={() => {
-                  setActiveItem(item);
+                  setActiveIndex(idx);
                   setHoveredId(item.id);
                 }}
                 onMouseLeave={() => setHoveredId(null)}
                 onClick={() => {
-                  setActiveItem(item);
+                  setActiveIndex(idx);
                   setHoveredId(isHovered ? null : item.id);
                 }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
-                    setActiveItem(item);
+                    setActiveIndex(idx);
                     setHoveredId(item.id);
                   }
                 }}
-                className={`group relative aspect-[16/10] w-[275px] shrink-0 cursor-pointer overflow-hidden rounded-xl border text-left transition-all duration-300 hover:z-20 hover:scale-[1.04] sm:w-[320px] lg:w-[350px] ${
+                className={`group relative aspect-[16/10] w-[310px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border text-left transition-all duration-300 hover:z-20 hover:scale-[1.04] sm:w-[370px] lg:w-[440px] ${
                   isSelected
-                    ? "border-white/90 shadow-2xl shadow-black/90 ring-1 ring-[#e50914]/70"
-                    : "border-white/15 opacity-90 hover:border-white/50 hover:opacity-100"
+                    ? "border-white shadow-2xl shadow-black ring-2 ring-[#e50914]/70"
+                    : "border-white/15 opacity-90 hover:border-white/60 hover:opacity-100"
                 }`}
               >
                 {/* High-contrast Thumbnail Poster */}
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="h-full w-full object-cover contrast-[1.08] saturate-[1.1] transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover contrast-[1.12] saturate-[1.12] transition-transform duration-500 group-hover:scale-105"
                 />
 
                 {/* Auto-Playing Hover Preview Video */}
@@ -495,7 +523,7 @@ export function NetflixHero() {
                     loop
                     playsInline
                     poster={item.image}
-                    className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
+                    className="absolute inset-0 h-full w-full object-cover"
                   >
                     <source src={item.previewVideo} type="video/mp4" />
                   </video>
@@ -506,30 +534,32 @@ export function NetflixHero() {
 
                 {/* Top Left Badge */}
                 {item.badge && (
-                  <span className="pointer-events-none absolute top-3 left-3 rounded bg-[#e50914] px-2 py-0.5 text-[11px] font-extrabold tracking-wide text-white uppercase shadow">
+                  <span className="pointer-events-none absolute top-3.5 left-3.5 rounded bg-[#e50914] px-2.5 py-1 text-xs font-extrabold tracking-wide text-white uppercase shadow">
                     {item.badge}
                   </span>
                 )}
 
-                {/* Top Right Quality / Playing Indicator */}
-                <div className="pointer-events-none absolute top-3 right-3 flex items-center gap-1.5">
+                {/* Top Right Quality / Preview Indicator */}
+                <div className="pointer-events-none absolute top-3.5 right-3.5 flex items-center gap-1.5">
                   {isHovered && (
-                    <span className="inline-flex items-center gap-1 rounded bg-black/75 px-2 py-0.5 text-[10px] font-bold text-[#ff4d57] backdrop-blur-sm">
-                      <VolumeX className="h-3 w-3" />
+                    <span className="inline-flex items-center gap-1 rounded bg-black/80 px-2.5 py-1 text-[11px] font-bold text-[#ff4d57] backdrop-blur-sm">
+                      <VolumeX className="h-3.5 w-3.5" />
                       PRÉVIA
                     </span>
                   )}
-                  <span className="rounded bg-black/75 px-2 py-0.5 text-[10px] font-bold text-neutral-100 backdrop-blur-sm">
+                  <span className="rounded bg-black/80 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
                     {item.quality}
                   </span>
                 </div>
 
                 {/* Title & Meta */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4">
-                  <p className="truncate text-sm font-extrabold text-white sm:text-base">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5">
+                  <p className="truncate text-base font-extrabold text-white sm:text-lg">
                     {item.title}
                   </p>
-                  <p className="mt-0.5 truncate text-xs text-neutral-300">{item.meta}</p>
+                  <p className="mt-0.5 truncate text-xs text-neutral-300 sm:text-sm">
+                    {item.meta}
+                  </p>
                 </div>
               </div>
             );
