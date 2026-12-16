@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { FaqSection } from "@/components/FaqSection";
 import { FunnelSections } from "@/components/FunnelSections";
+import { HeroVideoBackground } from "@/components/HeroVideoBackground";
 import { ImageAccordion } from "@/components/ImageAccordion";
 import { PricingSection } from "@/components/PricingSection";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -93,24 +94,9 @@ export default function Home() {
       </header>
 
       <main>
-        {/* Clean Hero with Background Video */}
+        {/* Clean Hero with Trailer Cuts Background */}
         <section className="relative overflow-hidden pt-28 pb-32 sm:pt-36 sm:pb-40">
-          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1920&q=80"
-              className="h-full w-full scale-105 object-cover opacity-30"
-            >
-              <source
-                src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"
-                type="video/mp4"
-              />
-            </video>
-            <div className="absolute inset-0 bg-gradient-to-b from-[#06080d]/70 via-[#06080d]/60 to-[#06080d]" />
-          </div>
+          <HeroVideoBackground />
 
           <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
             <ScrollReveal delay={0.05}>
