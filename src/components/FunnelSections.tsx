@@ -1,43 +1,5 @@
-import { Check, Play, Star, X } from "lucide-react";
+import { Check, Star, X } from "lucide-react";
 import { ScrollReveal } from "./ScrollReveal";
-
-const trendingPosters = [
-  {
-    rank: "1",
-    title: "Futebol ao Vivo",
-    badge: "AO VIVO",
-    image:
-      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    rank: "2",
-    title: "Cinema 4K",
-    badge: "4K HDR",
-    image:
-      "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    rank: "3",
-    title: "Séries Originais",
-    badge: "NOVA TEMP.",
-    image:
-      "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    rank: "4",
-    title: "Planeta & Ciência",
-    badge: "ULTRA HD",
-    image:
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    rank: "5",
-    title: "Noite de Lutas",
-    badge: "AO VIVO",
-    image:
-      "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=600&q=80",
-  },
-];
 
 const steps = [
   {
@@ -89,62 +51,6 @@ const testimonials = [
 export function FunnelSections() {
   return (
     <>
-      {/* Streaming-Style Trending Poster Row */}
-      <section className="border-t border-white/10 py-20">
-        <div className="mx-auto max-w-6xl px-6">
-          <ScrollReveal>
-            <div className="mb-8 flex items-end justify-between">
-              <div>
-                <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                  Em alta no FastPlay+
-                </h2>
-                <p className="mt-1 text-sm text-neutral-400">
-                  Os canais e categorias mais assistidos da semana.
-                </p>
-              </div>
-              <a
-                href="#planos"
-                className="hidden text-sm font-semibold text-[#e50914] transition hover:underline sm:inline"
-              >
-                Ver planos →
-              </a>
-            </div>
-          </ScrollReveal>
-
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {trendingPosters.map((item, idx) => (
-              <ScrollReveal key={item.title} delay={idx * 0.06}>
-                <a
-                  href="#planos"
-                  className="group relative block aspect-[2/3] overflow-hidden rounded-xl border border-white/10 bg-[#111114]"
-                >
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-
-                  <span className="absolute top-3 left-3 rounded bg-[#e50914] px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-white uppercase">
-                    {item.badge}
-                  </span>
-
-                  <div className="absolute inset-x-0 bottom-0 p-4">
-                    <span className="text-4xl leading-none font-black text-white/25">
-                      {item.rank}
-                    </span>
-                    <p className="mt-1 flex items-center gap-1.5 text-sm font-bold text-white">
-                      <Play className="h-3.5 w-3.5 fill-current text-[#e50914]" />
-                      {item.title}
-                    </p>
-                  </div>
-                </a>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* How It Works in 3 Steps */}
       <section id="como-funciona" className="border-t border-white/10 py-24">
         <div className="mx-auto max-w-6xl px-6">

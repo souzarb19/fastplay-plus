@@ -1,6 +1,5 @@
 import {
   Headphones,
-  Info,
   Laptop,
   Monitor,
   Play,
@@ -12,8 +11,8 @@ import {
 } from "lucide-react";
 import { FaqSection } from "@/components/FaqSection";
 import { FunnelSections } from "@/components/FunnelSections";
-import { HeroVideoBackground } from "@/components/HeroVideoBackground";
 import { ImageAccordion } from "@/components/ImageAccordion";
+import { NetflixHero } from "@/components/NetflixHero";
 import { PricingSection } from "@/components/PricingSection";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
@@ -58,7 +57,7 @@ const devices = [
 export default function Home() {
   return (
     <div className="min-h-screen bg-black text-white">
-      {/* Streaming Top Navbar */}
+      {/* Streaming Top Navbar — Exact FASTPLAY + Logo Font */}
       <header className="fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-black/90 via-black/60 to-transparent backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <a
@@ -86,7 +85,7 @@ export default function Home() {
 
           <a
             href="#planos"
-            className="rounded-md bg-[#e50914] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#f6121d]"
+            className="rounded-full bg-[#e50914] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#f6121d]"
           >
             Assinar
           </a>
@@ -94,59 +93,8 @@ export default function Home() {
       </header>
 
       <main>
-        {/* Full-Screen Cinematic Streaming Hero */}
-        <section className="relative flex min-h-[88vh] items-center overflow-hidden pt-24 pb-20">
-          <HeroVideoBackground />
-
-          <div className="relative z-10 mx-auto w-full max-w-6xl px-6">
-            <div className="max-w-2xl">
-              <ScrollReveal delay={0.05}>
-                <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-bold tracking-wider uppercase">
-                  <span className="rounded bg-[#e50914] px-2 py-0.5 text-white">
-                    AO VIVO
-                  </span>
-                  <span className="rounded border border-white/25 bg-black/50 px-2 py-0.5 text-neutral-200">
-                    4K HDR
-                  </span>
-                  <span className="text-neutral-300">100% Legalizado · Sem Fidelidade</span>
-                </div>
-              </ScrollReveal>
-
-              <ScrollReveal delay={0.12}>
-                <h1 className="text-4xl font-black tracking-tight text-white sm:text-6xl sm:leading-[1.06]">
-                  Filmes, séries e TV ao vivo{" "}
-                  <span className="text-neutral-300">em um só lugar.</span>
-                </h1>
-              </ScrollReveal>
-
-              <ScrollReveal delay={0.2}>
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-300 sm:text-lg">
-                  Assista na sua Smart TV, celular, Fire Stick ou computador com estabilidade
-                  real e ativação em até 5 minutos. Cancele quando quiser.
-                </p>
-              </ScrollReveal>
-
-              <ScrollReveal delay={0.28}>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <a
-                    href="#planos"
-                    className="inline-flex items-center justify-center gap-2.5 rounded-md bg-[#e50914] px-8 py-4 text-base font-bold text-white transition hover:bg-[#f6121d]"
-                  >
-                    <Play className="h-5 w-5 fill-current" />
-                    Assinar Agora
-                  </a>
-                  <a
-                    href="#catalogo"
-                    className="inline-flex items-center justify-center gap-2 rounded-md bg-white/15 px-7 py-4 text-base font-semibold text-white backdrop-blur-md transition hover:bg-white/25"
-                  >
-                    <Info className="h-5 w-5" />
-                    Explorar Catálogo
-                  </a>
-                </div>
-              </ScrollReveal>
-            </div>
-          </div>
-        </section>
+        {/* Interactive Netflix-Style Hero with Real Movies & Series */}
+        <NetflixHero />
 
         {/* Interactive Image Accordion */}
         <section id="catalogo" className="border-t border-white/10 py-20 sm:py-24">
@@ -158,7 +106,7 @@ export default function Home() {
                     Explore por categoria
                   </h2>
                   <p className="mt-1 text-sm text-neutral-400">
-                    Passe o mouse ou toque para descobrir o que está disponível.
+                    Passe o mouse ou toque para descobrir tudo o que está disponível.
                   </p>
                 </div>
               </div>
@@ -170,7 +118,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Funnel: Trending Posters, 3 Steps, Comparison & Testimonials */}
+        {/* Funnel: 3 Steps, Comparison & Testimonials */}
         <FunnelSections />
 
         {/* Benefits & Devices */}
@@ -259,9 +207,9 @@ export default function Home() {
                 href={getWhatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center justify-center gap-2 rounded-md bg-[#e50914] px-8 py-4 text-base font-bold text-white transition hover:bg-[#f6121d]"
+                className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-base font-bold text-black transition hover:bg-neutral-200"
               >
-                <Play className="h-5 w-5 fill-current" />
+                <Play className="h-4 w-4 fill-current" />
                 Começar agora
               </a>
             </ScrollReveal>
@@ -272,8 +220,12 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-white/10 py-10 text-center text-xs text-neutral-500">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="font-bold tracking-tight text-neutral-300 uppercase">
-            FASTPLAY<span className="text-[#e50914]">+</span> · TV por Internet Legalizada
+          <p className="flex items-center justify-center gap-1 font-black tracking-tighter text-neutral-300 uppercase">
+            <span>FASTPLAY</span>
+            <span className="text-[#e50914]">+</span>
+            <span className="ml-1 font-normal tracking-normal text-neutral-500 normal-case">
+              · TV por Internet Legalizada
+            </span>
           </p>
           <p className="mt-2">© {new Date().getFullYear()} FastPlay+. Todos os direitos reservados.</p>
         </div>
