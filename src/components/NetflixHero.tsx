@@ -379,21 +379,21 @@ export function NetflixHero() {
             minutos.
           </p>
 
-          {/* Sleek Streaming Buttons */}
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          {/* Apple-Style Liquid Glass & Crisp Pill Buttons */}
+          <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
             <a
               href="#planos"
-              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-8 py-4 text-sm font-bold text-black shadow-xl shadow-black/50 transition hover:scale-[1.02] hover:bg-neutral-200 sm:text-base"
+              className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold tracking-[-0.01em] text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_rgba(0,0,0,0.45)] transition-all duration-200 hover:bg-white/90 active:scale-[0.98]"
             >
               <Play className="h-4 w-4 fill-current" />
               Começar a Assistir
             </a>
             <a
               href="#como-funciona"
-              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/30 bg-black/45 px-7 py-4 text-sm font-semibold text-white backdrop-blur-md transition hover:border-white/50 hover:bg-white/15 sm:text-base"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/[0.12] px-7 py-3.5 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-xl transition-all duration-200 hover:border-white/40 hover:bg-white/[0.2] active:scale-[0.98]"
             >
               Como funciona
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-4 w-4 opacity-80" />
             </a>
           </div>
 
@@ -458,7 +458,7 @@ export function NetflixHero() {
               type="button"
               onClick={() => scrollRail("left")}
               aria-label="Anterior"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-sm transition hover:border-white/50 hover:bg-white/15"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/[0.1] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-xl transition-all duration-200 hover:border-white/40 hover:bg-white/[0.2] active:scale-95"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -466,7 +466,7 @@ export function NetflixHero() {
               type="button"
               onClick={() => scrollRail("right")}
               aria-label="Próximo"
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-sm transition hover:border-white/50 hover:bg-white/15"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/[0.1] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-xl transition-all duration-200 hover:border-white/40 hover:bg-white/[0.2] active:scale-95"
             >
               <ChevronRight className="h-5 w-5" />
             </button>

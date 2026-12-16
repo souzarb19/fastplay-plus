@@ -197,10 +197,10 @@ export function PricingSection() {
               <button
                 type="button"
                 onClick={() => setSelectedPlan(plan)}
-                className={`mt-8 inline-flex cursor-pointer items-center justify-center rounded-lg px-6 py-3.5 text-sm font-bold transition ${
+                className={`mt-8 inline-flex cursor-pointer items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold tracking-[-0.01em] transition-all duration-200 active:scale-[0.98] ${
                   plan.popular
-                    ? "bg-[#e50914] text-white hover:bg-[#f6121d]"
-                    : "bg-white/10 text-white hover:bg-white/20"
+                    ? "bg-white text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(0,0,0,0.4)] hover:bg-white/90"
+                    : "border border-white/20 bg-white/[0.1] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-xl hover:border-white/35 hover:bg-white/[0.18]"
                 }`}
               >
                 Assinar {plan.name}
@@ -299,7 +299,7 @@ export function PricingSection() {
 
                 <button
                   type="submit"
-                  className="w-full cursor-pointer rounded-lg bg-[#e50914] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#f6121d]"
+                  className="w-full cursor-pointer rounded-full bg-white px-6 py-3.5 text-sm font-semibold tracking-[-0.01em] text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(0,0,0,0.4)] transition-all duration-200 hover:bg-white/90 active:scale-[0.98]"
                 >
                   Continuar para o WhatsApp
                 </button>

@@ -85,7 +85,7 @@ export default function Home() {
 
           <a
             href="#planos"
-            className="rounded-full bg-[#e50914] px-5 py-2 text-sm font-bold text-white transition hover:bg-[#f6121d]"
+            className="rounded-full border border-white/20 bg-white/[0.12] px-5 py-2 text-sm font-semibold tracking-[-0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-xl transition-all duration-200 hover:border-white/35 hover:bg-white/[0.2] active:scale-[0.97]"
           >
             Assinar
           </a>
@@ -207,7 +207,7 @@ export default function Home() {
                 href={getWhatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-base font-bold text-black transition hover:bg-neutral-200"
+                className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-[15px] font-semibold tracking-[-0.01em] text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_rgba(0,0,0,0.4)] transition-all duration-200 hover:bg-white/90 active:scale-[0.98]"
               >
                 <Play className="h-4 w-4 fill-current" />
                 Começar agora
