@@ -1,0 +1,38 @@
+{
+  "name": "fastplay-plus",
+  "version": "1.0.0",
+  "description": "Site de vendas de IPTV legalizado — **FastPlay+**.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/souzarb19/fastplay-plus.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/souzarb19/fastplay-plus/issues"
+  },
+  "homepage": "https://github.com/souzarb19/fastplay-plus#readme",
+  "dependencies": {
+    "lucide-react": "^1.93.0",
+    "next": "^16.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

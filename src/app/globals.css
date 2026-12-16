@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #07090f;
+    color: #f8fafc;
+  }
+
+  body {
+    background-color: #07090f;
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+}
