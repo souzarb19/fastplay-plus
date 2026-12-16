@@ -1,18 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Star } from "lucide-react";
-import { motion } from "framer-motion";
+import { Check, Laptop, Monitor, ShieldCheck, Smartphone, Star, Tv, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 
 const WHATSAPP_NUMBER = "5511999999999";
 
-function getWhatsAppLink(planName: string, isAnnual: boolean) {
-  const billing = isAnnual ? "Anual (20% OFF)" : "Mensal";
-  const text = `Olá! Quero assinar o plano ${planName} (${billing}) da FastPlay+.`;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+interface Plan {
+  name: string;
+  monthlyPrice: number;
+  annualPrice: number;
+  description: string;
+  popular: boolean;
+  features: string[];
 }
 
-const plans = [
+const plans: Plan[] = [
   {
     name: "Essencial",
     monthlyPrice: 39.9,
@@ -60,12 +63,39 @@ const plans = [
   },
 ];
 
+const deviceOptions = [
+  { id: "Smart TV", label: "Smart TV", icon: Tv },
+  { id: "Celular / Tablet", label: "Celular", icon: Smartphone },
+  { id: "TV Box / Fire Stick", label: "TV Box / Stick", icon: Monitor },
+  { id: "Computador", label: "Computador", icon: Laptop },
+];
+
 function formatPrice(value: number) {
   return value.toFixed(2).replace(".", ",");
 }
 
 export function PricingSection() {
   const [isAnnual, setIsAnnual] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<Plan | null>(null);
+  const [customerName, setCustomerName] = useState("");
+  const [selectedDevice, setSelectedDevice] = useState("Smart TV");
+
+  function handleCheckoutSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!selectedPlan) return;
+
+    const billing = isAnnual ? "Anual (20% OFF)" : "Mensal";
+    const price = formatPrice(isAnnual ? selectedPlan.annualPrice : selectedPlan.monthlyPrice);
+    const nameLine = customerName.trim() ? `Meu nome é ${customerName.trim()}. ` : "";
+    const text = `Olá! ${nameLine}Quero assinar o plano *${selectedPlan.name}* (${billing} - R$ ${price}/mês) da FastPlay+. Vou assistir principalmente em: *${selectedDevice}*.`;
+
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+    setSelectedPlan(null);
+  }
 
   return (
     <div>
@@ -124,7 +154,6 @@ export function PricingSection() {
                   : "border-white/10 bg-[#0b101b]/90"
               }`}
             >
-              {/* Top-Right Popular Corner Badge (inspired by reference) */}
               {plan.popular && (
                 <div className="absolute top-0 right-0 inline-flex items-center gap-1 rounded-bl-2xl bg-emerald-400 px-4 py-1.5 text-xs font-extrabold tracking-wide text-slate-950">
                   <Star className="h-3.5 w-3.5 fill-current" />
@@ -154,9 +183,7 @@ export function PricingSection() {
                 {isAnnual ? "cobrado anualmente" : "cobrado mensalmente"}
               </p>
 
-              <p className="mt-4 text-center text-sm text-slate-400">
-                {plan.description}
-              </p>
+              <p className="mt-4 text-center text-sm text-slate-400">{plan.description}</p>
 
               <ul className="mt-8 flex-1 space-y-3.5 border-t border-white/10 pt-6">
                 {plan.features.map((feature) => (
@@ -167,22 +194,120 @@ export function PricingSection() {
                 ))}
               </ul>
 
-              <a
-                href={getWhatsAppLink(plan.name, isAnnual)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`mt-8 inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-sm font-bold transition ${
+              <button
+                type="button"
+                onClick={() => setSelectedPlan(plan)}
+                className={`mt-8 inline-flex cursor-pointer items-center justify-center rounded-xl px-6 py-3.5 text-sm font-bold transition ${
                   plan.popular
                     ? "bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-400"
                     : "border border-white/15 bg-white/5 text-white hover:bg-white/15"
                 }`}
               >
                 Assinar {plan.name}
-              </a>
+              </button>
             </motion.div>
           );
         })}
       </div>
+
+      {/* Pre-Checkout Qualification Modal */}
+      <AnimatePresence>
+        {selectedPlan && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+            onClick={() => setSelectedPlan(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 16 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-md rounded-3xl border border-white/15 bg-[#0b101b] p-6 shadow-2xl sm:p-8"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedPlan(null)}
+                aria-label="Fechar"
+                className="absolute top-5 right-5 rounded-lg p-1.5 text-slate-400 transition hover:bg-white/10 hover:text-white"
+              >
+                <X className="h-5 w-5" />
+              </button>
+
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                Ativação em até 5 minutos
+              </span>
+
+              <h3 className="mt-4 text-2xl font-extrabold text-white">
+                Plano {selectedPlan.name}
+              </h3>
+              <p className="mt-1 text-sm text-slate-400">
+                R${" "}
+                {formatPrice(
+                  isAnnual ? selectedPlan.annualPrice : selectedPlan.monthlyPrice
+                )}
+                /mês ({isAnnual ? "Cobrança anual · 20% OFF" : "Cobrança mensal"})
+              </p>
+
+              <form onSubmit={handleCheckoutSubmit} className="mt-6 space-y-5">
+                <div>
+                  <label
+                    htmlFor="customer-name"
+                    className="block text-xs font-semibold tracking-wider text-slate-300 uppercase"
+                  >
+                    Seu nome
+                  </label>
+                  <input
+                    id="customer-name"
+                    type="text"
+                    required
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    placeholder="Ex.: Lucas Silva"
+                    className="mt-2 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-emerald-400"
+                  />
+                </div>
+
+                <div>
+                  <span className="block text-xs font-semibold tracking-wider text-slate-300 uppercase">
+                    Onde você vai assistir?
+                  </span>
+                  <div className="mt-2 grid grid-cols-2 gap-2.5">
+                    {deviceOptions.map((opt) => {
+                      const active = selectedDevice === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setSelectedDevice(opt.id)}
+                          className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition ${
+                            active
+                              ? "border-emerald-400 bg-emerald-500/15 text-emerald-300"
+                              : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25"
+                          }`}
+                        >
+                          <opt.icon className="h-4 w-4 shrink-0" />
+                          <span>{opt.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full cursor-pointer rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-400"
+                >
+                  Continuar para o WhatsApp
+                </button>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

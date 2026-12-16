@@ -11,9 +11,11 @@ import {
   Zap,
 } from "lucide-react";
 import { FaqSection } from "@/components/FaqSection";
+import { FunnelSections } from "@/components/FunnelSections";
 import { ImageAccordion } from "@/components/ImageAccordion";
 import { PricingSection } from "@/components/PricingSection";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 
 const WHATSAPP_NUMBER = "5511999999999";
 
@@ -288,6 +290,9 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Funnel: Comparison, 3 Steps, Testimonials & 7-Day Guarantee */}
+        <FunnelSections />
+
         {/* Pricing Plans Section */}
         <section id="planos" className="border-t border-white/10 bg-white/[0.015] py-20 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -363,6 +368,8 @@ export default function Home() {
           </p>
         </div>
       </footer>
+      {/* Floating WhatsApp Button */}
+      <WhatsAppFloat />
     </div>
   );
 }
