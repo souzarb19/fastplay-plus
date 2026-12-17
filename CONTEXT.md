@@ -29,7 +29,7 @@
 - **Regras específicas definidas pelo usuário:**
   - **Hero:** largura total alinhada à esquerda (`w-full px-6 sm:px-10 lg:px-14`), sem selos/badges acima do `<h1>`, fonte do título equilibrada (`lg:text-[52px]`), cards visíveis acima da dobra, fundo alternando automaticamente a cada 5s com alto contraste (`opacity-90 contrast-[1.2]`) e gradiente cinema.
   - **Cards da Hero:** zoom leve no hover + auto-play de vídeo prévia, **sem bordas brancas** ao passar o mouse ou selecionar.
-  - **Imagens de esportes/filmes:** usar **sempre imagens reais da internet** (TMDB, TVmaze, Wikimedia Commons/Wikipedia + logos oficiais), **nunca imagens geradas por IA** para filmes, séries ou ligas esportivas reais.
+  - **Imagens de esportes/filmes:** usar **sempre imagens reais da internet em máxima resolução (4K `image.tmdb.org/t/p/original/` para filmes e séries no fundo da Hero + `/w780/` nos cards, e Wikimedia Commons/Wikipedia + logos oficiais para esportes)**, **nunca imagens geradas por IA** para filmes, séries ou ligas esportivas reais.
   - **Cards de Dispositivos:** ícones, selos e títulos (*Smart TVs*, *Celulares & Tablets*, *TV Box & Sticks*, *Computadores*) destacados em vermelho `#e50914`.
   - **Seções removidas por decisão do usuário (não recolocar):**
     - Comparativo *FastPlay+ vs. TV a Cabo*

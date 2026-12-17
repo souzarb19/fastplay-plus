@@ -26,7 +26,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "2024 · Ficção Científica",
       badge: "TOP 1",
       quality: "4K",
-      image: "https://image.tmdb.org/t/p/w1280/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg",
+      image: "https://image.tmdb.org/t/p/original/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg",
       previewVideo: "https://assets.mixkit.co/videos/45676/45676-720.mp4",
     },
     {
@@ -35,7 +35,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Série · Suspense / Sci-Fi",
       badge: "TOP 2",
       quality: "4K HDR",
-      image: "https://static.tvmaze.com/uploads/images/original_untouched/70/175852.jpg",
+      image: "https://image.tmdb.org/t/p/original/56v2KjBlU4XaOv9rVYEQypROD7P.jpg",
       previewVideo: "https://assets.mixkit.co/videos/31029/31029-720.mp4",
     },
     {
@@ -44,7 +44,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "2024 · Ação / Comédia",
       badge: "NOVO",
       quality: "4K",
-      image: "https://image.tmdb.org/t/p/w1280/yDHYTfA3R0jFYba16jBB1ef8oIt.jpg",
+      image: "https://image.tmdb.org/t/p/original/yDHYTfA3R0jFYba16jBB1ef8oIt.jpg",
       previewVideo: "https://assets.mixkit.co/videos/48288/48288-720.mp4",
     },
     {
@@ -52,7 +52,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       title: "The Last of Us",
       meta: "Série · Drama / Ação",
       quality: "4K HDR",
-      image: "https://static.tvmaze.com/uploads/images/original_untouched/429/1072778.jpg",
+      image: "https://image.tmdb.org/t/p/original/uDgy6hyPd82kOHh6I95FLtLnj6p.jpg",
       previewVideo: "https://assets.mixkit.co/videos/19630/19630-720.mp4",
     },
     {
@@ -60,7 +60,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       title: "Oppenheimer",
       meta: "2023 · Drama / Suspense",
       quality: "4K",
-      image: "https://image.tmdb.org/t/p/w1280/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg",
+      image: "https://image.tmdb.org/t/p/original/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg",
       previewVideo: "https://assets.mixkit.co/videos/38818/38818-720.mp4",
     },
     {
@@ -81,7 +81,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "2024 · Ficção Científica",
       badge: "TOP 1",
       quality: "4K",
-      image: "https://image.tmdb.org/t/p/w1280/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg",
+      image: "https://image.tmdb.org/t/p/original/xOMo8BRK7PfcJv9JCnx7s5hj0PX.jpg",
       previewVideo: "https://assets.mixkit.co/videos/45676/45676-720.mp4",
     },
     {
@@ -89,7 +89,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       title: "Batman",
       meta: "2022 · Ação / Crime",
       quality: "4K HDR",
-      image: "https://image.tmdb.org/t/p/w1280/b0PlSFdDwbyK0cf5RxwDpaOJQvQ.jpg",
+      image: "https://image.tmdb.org/t/p/original/b0PlSFdDwbyK0cf5RxwDpaOJQvQ.jpg",
       previewVideo: "https://assets.mixkit.co/videos/35540/35540-720.mp4",
     },
     {
@@ -97,7 +97,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       title: "Interestelar",
       meta: "Clássico · Sci-Fi",
       quality: "4K",
-      image: "https://image.tmdb.org/t/p/w1280/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg",
+      image: "https://image.tmdb.org/t/p/original/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg",
       previewVideo: "https://assets.mixkit.co/videos/14185/14185-720.mp4",
     },
     {
@@ -105,7 +105,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       title: "Top Gun: Maverick",
       meta: "Ação · Aventura",
       quality: "4K HDR",
-      image: "https://image.tmdb.org/t/p/w1280/odJ4hx6g6vBt4lBWKFD1tI8WS4x.jpg",
+      image: "https://image.tmdb.org/t/p/original/odJ4hx6g6vBt4lBWKFD1tI8WS4x.jpg",
       previewVideo: "https://assets.mixkit.co/videos/48288/48288-720.mp4",
     },
     {
@@ -113,7 +113,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       title: "John Wick 4",
       meta: "Ação · Suspense",
       quality: "4K",
-      image: "https://image.tmdb.org/t/p/w1280/7I6VUdPj6tQECNHdviJkUHD2u89.jpg",
+      image: "https://image.tmdb.org/t/p/original/7I6VUdPj6tQECNHdviJkUHD2u89.jpg",
       previewVideo: "https://assets.mixkit.co/videos/31029/31029-720.mp4",
     },
     {
@@ -121,7 +121,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       title: "Homem-Aranha: Aranhaverso",
       meta: "Animação · Ação",
       quality: "4K HDR",
-      image: "https://image.tmdb.org/t/p/w1280/4HodYYKEIsGOdinkGi2Ucz6X9i0.jpg",
+      image: "https://image.tmdb.org/t/p/original/4HodYYKEIsGOdinkGi2Ucz6X9i0.jpg",
       previewVideo: "https://assets.mixkit.co/videos/19630/19630-720.mp4",
     },
   ],
@@ -132,7 +132,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Suspense · Ficção",
       badge: "TOP 1",
       quality: "4K HDR",
-      image: "https://static.tvmaze.com/uploads/images/original_untouched/70/175852.jpg",
+      image: "https://image.tmdb.org/t/p/original/56v2KjBlU4XaOv9rVYEQypROD7P.jpg",
       previewVideo: "https://assets.mixkit.co/videos/31029/31029-720.mp4",
     },
     {
@@ -140,7 +140,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       title: "The Last of Us",
       meta: "Drama · Sobrevivência",
       quality: "4K HDR",
-      image: "https://static.tvmaze.com/uploads/images/original_untouched/429/1072778.jpg",
+      image: "https://image.tmdb.org/t/p/original/uDgy6hyPd82kOHh6I95FLtLnj6p.jpg",
       previewVideo: "https://assets.mixkit.co/videos/19630/19630-720.mp4",
     },
     {
@@ -148,7 +148,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       title: "Breaking Bad",
       meta: "Drama · Crime",
       quality: "4K",
-      image: "https://static.tvmaze.com/uploads/images/original_untouched/219/547904.jpg",
+      image: "https://image.tmdb.org/t/p/original/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg",
       previewVideo: "https://assets.mixkit.co/videos/35540/35540-720.mp4",
     },
     {
@@ -157,7 +157,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Suspense · Drama",
       badge: "EM ALTA",
       quality: "4K HDR",
-      image: "https://static.tvmaze.com/uploads/images/original_untouched/352/881314.jpg",
+      image: "https://image.tmdb.org/t/p/original/qw3J9cNeLioOLoR68WX7z79aCdK.jpg",
       previewVideo: "https://assets.mixkit.co/videos/38818/38818-720.mp4",
     },
     {
@@ -165,7 +165,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       title: "A Casa do Dragão",
       meta: "Fantasia · Épico",
       quality: "4K HDR",
-      image: "https://static.tvmaze.com/uploads/images/original_untouched/218/547436.jpg",
+      image: "https://image.tmdb.org/t/p/original/etj8E2o0Bud0HkONVQPjyCkIvpv.jpg",
       previewVideo: "https://assets.mixkit.co/videos/45676/45676-720.mp4",
     },
     {
@@ -173,7 +173,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       title: "The Boys",
       meta: "Ação · Super-heróis",
       quality: "4K",
-      image: "https://static.tvmaze.com/uploads/images/original_untouched/206/515805.jpg",
+      image: "https://image.tmdb.org/t/p/original/mGVrXeIjyecj6TKmwPVpHlscEmw.jpg",
       previewVideo: "https://assets.mixkit.co/videos/48288/48288-720.mp4",
     },
   ],
@@ -245,7 +245,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Ficção Científica · 4K",
       badge: "4K HDR",
       quality: "4K",
-      image: "https://image.tmdb.org/t/p/w1280/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg",
+      image: "https://image.tmdb.org/t/p/original/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg",
       previewVideo: "https://assets.mixkit.co/videos/14185/14185-720.mp4",
     },
     {
@@ -254,7 +254,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "IMAX · Drama",
       badge: "4K HDR",
       quality: "4K",
-      image: "https://image.tmdb.org/t/p/w1280/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg",
+      image: "https://image.tmdb.org/t/p/original/fm6KqXpk3M2HVveHwCrBSSBaO0V.jpg",
       previewVideo: "https://assets.mixkit.co/videos/38818/38818-720.mp4",
     },
     {
@@ -262,7 +262,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       title: "Game of Thrones",
       meta: "Fantasia · Completa",
       quality: "4K HDR",
-      image: "https://static.tvmaze.com/uploads/images/original_untouched/213/533549.jpg",
+      image: "https://image.tmdb.org/t/p/original/2OMB0ynKlyIenMJWI2Dy9IWT4c.jpg",
       previewVideo: "https://assets.mixkit.co/videos/45676/45676-720.mp4",
     },
     {
@@ -270,7 +270,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       title: "Top Gun: Maverick",
       meta: "Ação · Dolby Atmos",
       quality: "4K HDR",
-      image: "https://image.tmdb.org/t/p/w1280/odJ4hx6g6vBt4lBWKFD1tI8WS4x.jpg",
+      image: "https://image.tmdb.org/t/p/original/odJ4hx6g6vBt4lBWKFD1tI8WS4x.jpg",
       previewVideo: "https://assets.mixkit.co/videos/48288/48288-720.mp4",
     },
     {
@@ -278,7 +278,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       title: "Batman",
       meta: "Suspense · 4K HDR",
       quality: "4K HDR",
-      image: "https://image.tmdb.org/t/p/w1280/b0PlSFdDwbyK0cf5RxwDpaOJQvQ.jpg",
+      image: "https://image.tmdb.org/t/p/original/b0PlSFdDwbyK0cf5RxwDpaOJQvQ.jpg",
       previewVideo: "https://assets.mixkit.co/videos/35540/35540-720.mp4",
     },
     {
@@ -286,7 +286,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       title: "Aranhaverso",
       meta: "Animação · 4K HDR",
       quality: "4K HDR",
-      image: "https://image.tmdb.org/t/p/w1280/4HodYYKEIsGOdinkGi2Ucz6X9i0.jpg",
+      image: "https://image.tmdb.org/t/p/original/4HodYYKEIsGOdinkGi2Ucz6X9i0.jpg",
       previewVideo: "https://assets.mixkit.co/videos/18791/18791-720.mp4",
     },
   ],
@@ -506,9 +506,9 @@ export function NetflixHero() {
                     : "opacity-85 hover:opacity-100"
                 }`}
               >
-                {/* High-contrast Thumbnail Poster */}
+                {/* High-contrast Thumbnail Poster (w780 for instant card load; Hero uses native 4K original) */}
                 <img
-                  src={item.image}
+                  src={item.image.replace("/t/p/original/", "/t/p/w780/")}
                   alt={item.title}
                   className="h-full w-full object-cover contrast-[1.12] saturate-[1.12] transition-transform duration-500 group-hover:scale-105"
                 />
