@@ -178,9 +178,9 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
   ],
   "Esportes ao Vivo": [
     {
-      id: "e-futebol",
-      title: "Futebol ao Vivo",
-      meta: "Campeonatos Nacionais",
+      id: "e-brasileirao",
+      title: "Brasileirão Série A",
+      meta: "Futebol Brasileiro · Ao Vivo",
       badge: "AO VIVO",
       quality: "4K",
       image:
@@ -188,19 +188,29 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
     {
-      id: "e-lutas",
-      title: "Noite de Lutas",
-      meta: "MMA & Boxe Internacional",
+      id: "e-premier-league",
+      title: "Premier League",
+      meta: "Campeonato Inglês · Ao Vivo",
       badge: "AO VIVO",
-      quality: "FULL HD",
+      quality: "4K HDR",
       image:
-        "https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1280&q=80",
-      previewVideo: "https://assets.mixkit.co/videos/45874/45874-720.mp4",
+        "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1280&q=80",
+      previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
     {
-      id: "e-basquete",
-      title: "Basquete Pro",
-      meta: "Temporada Regular",
+      id: "e-f1",
+      title: "Fórmula 1",
+      meta: "Grande Prêmio · Ao Vivo",
+      badge: "AO VIVO",
+      quality: "4K HDR",
+      image:
+        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1280&q=80",
+      previewVideo: "https://assets.mixkit.co/videos/35540/35540-720.mp4",
+    },
+    {
+      id: "e-nba",
+      title: "NBA",
+      meta: "Basquete · Temporada Regular",
       badge: "AO VIVO",
       quality: "4K",
       image:
@@ -208,32 +218,23 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
     {
-      id: "e-corrida",
-      title: "Velocidade & GP",
-      meta: "Automobilismo Mundial",
-      badge: "AO VIVO",
-      quality: "4K",
-      image:
-        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1280&q=80",
-      previewVideo: "https://assets.mixkit.co/videos/35540/35540-720.mp4",
-    },
-    {
-      id: "e-tenis",
+      id: "e-grand-slam",
       title: "Grand Slam",
-      meta: "Tênis Internacional",
+      meta: "Tênis Internacional · Ao Vivo",
+      badge: "AO VIVO",
       quality: "FULL HD",
       image:
         "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=1280&q=80",
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
     {
-      id: "e-estadio",
-      title: "Liga Europeia",
-      meta: "Jogos Exclusivos",
+      id: "e-champions",
+      title: "Champions League",
+      meta: "Liga dos Campeões · Ao Vivo",
       badge: "AO VIVO",
-      quality: "4K",
+      quality: "4K HDR",
       image:
-        "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1280&q=80",
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
   ],
