@@ -331,7 +331,7 @@ export function NetflixHero() {
   }
 
   return (
-    <section className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden pt-28 pb-12">
+    <section className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden pt-20 pb-8">
       {/* Full-Bleed Auto-Rotating High-Contrast Backdrop */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-black">
         <AnimatePresence mode="sync">
@@ -356,32 +356,20 @@ export function NetflixHero() {
         />
       </div>
 
-      {/* Main Hero Copy — Far Left Edge-Aligned (Full Width, No Centering Cap) */}
-      <div className="relative z-10 my-auto w-full px-6 py-10 sm:px-10 lg:px-14">
-        <div className="max-w-2xl">
-          <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-bold tracking-wider uppercase">
-            <span className="rounded bg-[#e50914] px-2.5 py-0.5 text-white shadow-sm">
-              AO VIVO
-            </span>
-            <span className="rounded border border-white/30 bg-black/55 px-2.5 py-0.5 text-white backdrop-blur-sm">
-              4K HDR
-            </span>
-            <span className="text-neutral-200 drop-shadow">
-              100% Legalizado · Sem Fidelidade
-            </span>
-          </div>
-
-          <h1 className="text-4xl font-extrabold tracking-tight text-white drop-shadow-lg sm:text-6xl lg:text-7xl lg:leading-[1.04]">
+      {/* Main Hero Copy — Far Left Edge-Aligned, Clean & Compact */}
+      <div className="relative z-10 w-full px-6 pt-4 pb-6 sm:px-10 lg:px-14">
+        <div className="max-w-xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-white drop-shadow-lg sm:text-5xl lg:text-[52px] lg:leading-[1.08]">
             Filmes, séries e TV ao vivo em um só lugar.
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-200 drop-shadow sm:text-lg">
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-neutral-200 drop-shadow sm:text-base lg:text-[17px]">
             Assista na Smart TV, celular ou computador com estabilidade real e ativação em 5
             minutos.
           </p>
 
           {/* Apple-Style Liquid Glass & Crisp Pill Buttons */}
-          <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <a
               href="#planos"
               onClick={(e) => {
@@ -407,7 +395,7 @@ export function NetflixHero() {
           </div>
 
           {/* Active preview indicator + progress dots */}
-          <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-neutral-200 drop-shadow">
+          <div className="mt-5 flex flex-wrap items-center gap-4 text-xs text-neutral-200 drop-shadow">
             <div className="flex items-center gap-2">
               <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[#e50914]" />
               <span>
@@ -434,10 +422,10 @@ export function NetflixHero() {
         </div>
       </div>
 
-      {/* Full-Width Netflix-Style Menu & MUCH Larger Hover-Play Cards */}
-      <div className="relative z-10 mt-6 w-full px-6 sm:px-10 lg:px-14">
+      {/* Full-Width Netflix-Style Menu & Centered Hover-Play Cards */}
+      <div className="relative z-10 mt-4 w-full px-6 sm:px-10 lg:px-14">
         {/* Category Tabs + Rail Controls */}
-        <div className="mb-5 flex items-center justify-between gap-4 border-b border-white/15 pb-3.5">
+        <div className="mb-4 flex items-center justify-between gap-4 border-b border-white/15 pb-3">
           <div className="flex items-center gap-7 overflow-x-auto">
             {categories.map((cat) => {
               const isActive = cat === activeCategory;
@@ -454,7 +442,7 @@ export function NetflixHero() {
                   {isActive && (
                     <motion.span
                       layoutId="hero-tab-underline"
-                      className="absolute right-0 -bottom-[15px] left-0 h-0.5 bg-[#e50914]"
+                      className="absolute right-0 -bottom-[13px] left-0 h-0.5 bg-[#e50914]"
                     />
                   )}
                 </button>
@@ -485,7 +473,7 @@ export function NetflixHero() {
         {/* Large Showcase Cards Rail with Auto-Play Video on Hover */}
         <div
           ref={railRef}
-          className="flex gap-5 overflow-x-auto pt-3 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-5 overflow-x-auto pt-2 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {items.map((item, idx) => {
             const isSelected = idx === activeIndex;
@@ -511,7 +499,7 @@ export function NetflixHero() {
                     setHoveredId(item.id);
                   }
                 }}
-                className={`group relative aspect-[16/10] w-[310px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border text-left transition-all duration-300 hover:z-20 hover:scale-[1.04] sm:w-[370px] lg:w-[440px] ${
+                className={`group relative aspect-video w-[290px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border text-left transition-all duration-300 hover:z-20 hover:scale-[1.04] sm:w-[340px] lg:w-[390px] ${
                   isSelected
                     ? "border-white shadow-2xl shadow-black ring-2 ring-[#e50914]/70"
                     : "border-white/15 opacity-90 hover:border-white/60 hover:opacity-100"
