@@ -20,7 +20,7 @@ const plans: Plan[] = [
     name: "Essencial",
     monthlyPrice: 39.9,
     annualPrice: 31.9,
-    description: "Canais essenciais ao vivo com ótima qualidade.",
+    description: "Canais essenciais ao vivo em alta definição.",
     popular: false,
     features: [
       "Grade completa de canais essenciais",
@@ -39,18 +39,18 @@ const plans: Plan[] = [
     popular: true,
     features: [
       "Grade completa + esportes e cinema",
-      "Qualidade Full HD e 4K",
+      "Qualidade Full HD e 4K HDR",
       "2 telas simultâneas",
-      "Conteúdo sob demanda (VOD)",
+      "Catálogo completo sob demanda (VOD)",
       "Suporte prioritário via WhatsApp",
-      "Sem fidelidade",
+      "Sem fidelidade · Garantia 7 dias",
     ],
   },
   {
     name: "Família Max",
     monthlyPrice: 99.9,
     annualPrice: 79.9,
-    description: "Máxima liberdade para toda a família assistir junta.",
+    description: "Liberdade total para toda a família assistir junta.",
     popular: false,
     features: [
       "Todos os canais + pacotes premium",
@@ -98,28 +98,26 @@ export function PricingSection() {
   }
 
   return (
-    <div>
-      {/* Hero-Scale Left-Aligned Header + Apple Billing Toggle */}
-      <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-semibold text-neutral-200 backdrop-blur-md sm:text-sm">
-            <ShieldCheck className="h-4 w-4 text-[#e50914]" />
-            <span>Garantia de 7 dias · Ativação imediata</span>
-          </div>
-
-          <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl lg:leading-[1.04]">
-            Escolha o plano ideal para você.
-          </h2>
-
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg lg:text-xl">
-            Sem multas, sem fidelidade e com suporte dedicado no WhatsApp todos os dias.
-          </p>
+    <div className="mx-auto max-w-5xl">
+      {/* Compact Centered Header + Billing Toggle */}
+      <div className="text-center">
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-neutral-200 backdrop-blur-md">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#e50914]" />
+          <span>Garantia de 7 dias · Ativação imediata</span>
         </div>
 
-        {/* Billing Toggle */}
-        <div className="inline-flex w-fit items-center gap-4 rounded-full border border-white/15 bg-white/[0.05] px-5 py-3 backdrop-blur-xl">
+        <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          Escolha o plano ideal para você.
+        </h2>
+
+        <p className="mx-auto mt-3 max-w-lg text-sm text-neutral-400 sm:text-base">
+          Sem multas, sem fidelidade e suporte dedicado todos os dias.
+        </p>
+
+        {/* Apple-Style Billing Toggle */}
+        <div className="mt-6 inline-flex items-center gap-3.5 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 backdrop-blur-xl">
           <span
-            className={`text-sm font-semibold transition sm:text-base ${
+            className={`text-xs font-semibold transition sm:text-sm ${
               !isAnnual ? "text-white" : "text-neutral-500"
             }`}
           >
@@ -130,86 +128,102 @@ export function PricingSection() {
             role="switch"
             aria-checked={isAnnual}
             onClick={() => setIsAnnual((prev) => !prev)}
-            className={`relative inline-flex h-8 w-16 cursor-pointer items-center rounded-full border transition-colors ${
+            className={`relative inline-flex h-7 w-14 cursor-pointer items-center rounded-full border transition-colors ${
               isAnnual
                 ? "border-[#e50914] bg-[#e50914]"
                 : "border-white/20 bg-white/15"
             }`}
           >
             <span
-              className={`inline-block h-6 w-6 transform rounded-full bg-white shadow transition-transform ${
-                isAnnual ? "translate-x-8" : "translate-x-1"
+              className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
+                isAnnual ? "translate-x-7" : "translate-x-1"
               }`}
             />
           </button>
           <span
-            className={`flex items-center gap-2 text-sm font-semibold transition sm:text-base ${
+            className={`flex items-center gap-1.5 text-xs font-semibold transition sm:text-sm ${
               isAnnual ? "text-white" : "text-neutral-500"
             }`}
           >
             Anual
-            <span className="rounded-full bg-[#e50914]/20 px-2.5 py-0.5 text-xs font-bold text-[#ff4d57]">
+            <span className="rounded-full bg-[#e50914]/25 px-2 py-0.5 text-[11px] font-bold text-[#ff4d57]">
               -20% OFF
             </span>
           </span>
         </div>
       </div>
 
-      {/* Pricing Cards — Larger Typography & Elevated Popular Center Card */}
-      <div className="mt-16 grid items-stretch gap-8 lg:grid-cols-3 lg:items-center lg:gap-0">
+      {/* Centered 3-Card Pricing Grid — Strong Visual Focus on Middle Plan */}
+      <div className="mt-12 grid items-center gap-5 lg:grid-cols-3 lg:gap-4">
         {plans.map((plan, idx) => {
           const price = isAnnual ? plan.annualPrice : plan.monthlyPrice;
           return (
             <motion.div
               key={plan.name}
-              initial={{ opacity: 0, y: 28 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className={`relative flex flex-col overflow-hidden rounded-3xl border p-8 sm:p-10 ${
+              transition={{ duration: 0.5, delay: idx * 0.08 }}
+              whileHover={plan.popular ? { y: -6 } : { y: -4 }}
+              className={`relative flex flex-col overflow-hidden rounded-3xl border transition-all duration-300 ${
                 plan.popular
-                  ? "z-10 border-[#e50914] bg-[#121216] shadow-2xl shadow-red-950/35 lg:-my-6 lg:py-14"
-                  : "border-white/12 bg-[#0b0b0e]"
+                  ? "z-20 border-[#e50914] bg-gradient-to-b from-[#1e0b0f] via-[#131318] to-[#0c0c10] p-8 shadow-[0_0_70px_rgba(229,9,20,0.24),0_25px_60px_rgba(0,0,0,0.9)] ring-1 ring-[#e50914]/40 lg:scale-[1.06] lg:py-10"
+                  : "z-10 border-white/10 bg-[#0a0a0d]/95 p-7 opacity-85 hover:border-white/25 hover:opacity-100"
               }`}
             >
+              {/* Subtle top crimson spotlight inside middle card */}
               {plan.popular && (
-                <div className="absolute top-0 right-0 inline-flex items-center gap-1.5 rounded-bl-2xl bg-[#e50914] px-4 py-2 text-xs font-extrabold tracking-wide text-white">
-                  <Star className="h-3.5 w-3.5 fill-current" />
-                  Popular
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-20 left-1/2 h-40 w-64 -translate-x-1/2 rounded-full bg-[#e50914]/30 blur-3xl"
+                />
+              )}
+
+              {plan.popular && (
+                <div className="absolute top-0 right-0 inline-flex items-center gap-1 rounded-bl-2xl bg-[#e50914] px-3.5 py-1.5 text-[11px] font-extrabold tracking-wide text-white uppercase shadow">
+                  <Star className="h-3 w-3 fill-current" />
+                  Mais Escolhido
                 </div>
               )}
 
-              <p className="text-center text-sm font-bold tracking-[0.22em] text-neutral-400 uppercase">
+              <p
+                className={`text-center text-xs font-bold tracking-[0.22em] uppercase ${
+                  plan.popular ? "text-[#ff5760]" : "text-neutral-500"
+                }`}
+              >
                 {plan.name}
               </p>
 
-              <div className="mt-6 flex items-baseline justify-center gap-1.5">
-                <span className="text-xl font-semibold text-neutral-400">R$</span>
+              <div className="mt-4 flex items-baseline justify-center gap-1">
+                <span className="text-base font-semibold text-neutral-400">R$</span>
                 <motion.span
                   key={`${plan.name}-${isAnnual}`}
-                  initial={{ opacity: 0, y: -8 }}
+                  initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.25 }}
-                  className="text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl"
+                  transition={{ duration: 0.22 }}
+                  className={`font-extrabold tracking-tight text-white ${
+                    plan.popular ? "text-5xl sm:text-6xl" : "text-4xl sm:text-5xl"
+                  }`}
                 >
                   {formatPrice(price)}
                 </motion.span>
-                <span className="text-base text-neutral-400">/mês</span>
+                <span className="text-sm text-neutral-400">/mês</span>
               </div>
 
-              <p className="mt-2.5 text-center text-sm text-neutral-500">
+              <p className="mt-1.5 text-center text-xs text-neutral-500">
                 {isAnnual ? "cobrado anualmente" : "cobrado mensalmente"}
               </p>
 
-              <p className="mt-5 text-center text-base text-neutral-300">{plan.description}</p>
+              <p className="mt-3.5 text-center text-sm text-neutral-300">{plan.description}</p>
 
-              <ul className="mt-8 flex-1 space-y-4 border-t border-white/10 pt-8">
+              <ul className="mt-6 flex-1 space-y-3 border-t border-white/10 pt-6">
                 {plan.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex items-start gap-3 text-base text-neutral-200"
-                  >
-                    <Check className="mt-1 h-5 w-5 shrink-0 text-[#e50914]" />
+                  <li key={feature} className="flex items-start gap-2.5 text-sm text-neutral-200">
+                    <Check
+                      className={`mt-0.5 h-4 w-4 shrink-0 ${
+                        plan.popular ? "text-[#e50914]" : "text-neutral-400"
+                      }`}
+                    />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -218,13 +232,13 @@ export function PricingSection() {
               <button
                 type="button"
                 onClick={() => setSelectedPlan(plan)}
-                className={`mt-10 inline-flex cursor-pointer items-center justify-center rounded-full px-7 py-4 text-base font-semibold tracking-[-0.01em] transition-all duration-200 active:scale-[0.98] ${
+                className={`mt-7 inline-flex cursor-pointer items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold tracking-[-0.01em] transition-all duration-200 active:scale-[0.98] ${
                   plan.popular
-                    ? "bg-white text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_rgba(0,0,0,0.45)] hover:bg-white/90"
-                    : "border border-white/25 bg-white/[0.1] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-xl hover:border-white/40 hover:bg-white/[0.18]"
+                    ? "bg-white text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_rgba(229,9,20,0.3)] hover:bg-white/90"
+                    : "border border-white/20 bg-white/[0.08] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-xl hover:border-white/35 hover:bg-white/[0.16]"
                 }`}
               >
-                Assinar {plan.name}
+                {plan.popular ? `Assinar ${plan.name}` : `Escolher ${plan.name}`}
               </button>
             </motion.div>
           );

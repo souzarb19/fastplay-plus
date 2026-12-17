@@ -9,6 +9,7 @@ import { DevicesSection } from "@/components/DevicesSection";
 import { FaqSection } from "@/components/FaqSection";
 import { FunnelSections } from "@/components/FunnelSections";
 import { ImageAccordion } from "@/components/ImageAccordion";
+import { Navbar } from "@/components/Navbar";
 import { NetflixHero } from "@/components/NetflixHero";
 import { PricingSection } from "@/components/PricingSection";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -47,40 +48,8 @@ const benefits = [
 export default function Home() {
   return (
     <div className="min-h-screen bg-black text-white">
-      {/* Streaming Top Navbar — Full-Width Edge-Aligned FASTPLAY + Logo */}
-      <header className="fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-black/90 via-black/55 to-transparent backdrop-blur-sm">
-        <div className="flex w-full items-center justify-between px-6 py-4 sm:px-10 lg:px-14">
-          <a
-            href="#"
-            className="flex items-center gap-1.5 text-xl font-black tracking-tighter uppercase"
-          >
-            <span className="text-white">FASTPLAY</span>
-            <span className="text-[#e50914]">+</span>
-          </a>
-
-          <nav className="hidden items-center gap-8 text-sm font-medium text-neutral-300 md:flex">
-            <a href="#catalogo" className="transition hover:text-white">
-              Catálogo
-            </a>
-            <a href="#como-funciona" className="transition hover:text-white">
-              Como funciona
-            </a>
-            <a href="#planos" className="transition hover:text-white">
-              Planos
-            </a>
-            <a href="#faq" className="transition hover:text-white">
-              Dúvidas
-            </a>
-          </nav>
-
-          <a
-            href="#planos"
-            className="rounded-full border border-white/20 bg-white/[0.12] px-5 py-2 text-sm font-semibold tracking-[-0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-xl transition-all duration-200 hover:border-white/35 hover:bg-white/[0.2] active:scale-[0.97]"
-          >
-            Assinar
-          </a>
-        </div>
-      </header>
+      {/* Streaming Top Navbar — Smooth Centered Section Navigation */}
+      <Navbar />
 
       <main>
         {/* Interactive Netflix-Style Hero with Real Movies & Series */}
@@ -111,9 +80,9 @@ export default function Home() {
         {/* Funnel: Como funciona (Orbitaplay) + Animated Apple/Netflix Reviews */}
         <FunnelSections />
 
-        {/* Pricing Plans — Right After Reviews, Full-Width Hero Scale */}
-        <section id="planos" className="border-t border-white/10 py-28 sm:py-36">
-          <div className="w-full px-6 sm:px-10 lg:px-14">
+        {/* Pricing Plans — Compact & Centered with Focal Middle Card */}
+        <section id="planos" className="scroll-mt-20 border-t border-white/10 py-20 sm:py-24">
+          <div className="px-6">
             <PricingSection />
           </div>
         </section>

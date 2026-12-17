@@ -1,5 +1,6 @@
 "use client";
 
+import { scrollToSection } from "./Navbar";
 import { ReviewsSection } from "./ReviewsSection";
 import { ScrollReveal } from "./ScrollReveal";
 
@@ -83,6 +84,10 @@ export function FunnelSections() {
                 <div className="mt-10 flex flex-wrap items-center gap-3.5">
                   <a
                     href="#planos"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection("planos", "center");
+                    }}
                     className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-[15px] font-semibold tracking-[-0.01em] text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_rgba(0,0,0,0.45)] transition-all duration-200 hover:bg-white/90 active:scale-[0.98]"
                   >
                     Escolher Plano
@@ -91,11 +96,7 @@ export function FunnelSections() {
                     href="#dispositivos"
                     onClick={(e) => {
                       e.preventDefault();
-                      const el = document.getElementById("dispositivos");
-                      if (el) {
-                        el.scrollIntoView({ behavior: "smooth", block: "center" });
-                        window.history.replaceState(null, "", "#dispositivos");
-                      }
+                      scrollToSection("dispositivos", "center");
                     }}
                     className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/[0.12] px-7 py-4 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-xl transition-all duration-200 hover:border-white/40 hover:bg-white/[0.2] active:scale-[0.98]"
                   >

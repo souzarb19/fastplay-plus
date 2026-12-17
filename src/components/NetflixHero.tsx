@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play, VolumeX } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { scrollToSection } from "./Navbar";
 
 interface MediaItem {
   id: string;
@@ -383,6 +384,10 @@ export function NetflixHero() {
           <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
             <a
               href="#planos"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("planos", "center");
+              }}
               className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[15px] font-semibold tracking-[-0.01em] text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_rgba(0,0,0,0.45)] transition-all duration-200 hover:bg-white/90 active:scale-[0.98]"
             >
               <Play className="h-4 w-4 fill-current" />
@@ -390,6 +395,10 @@ export function NetflixHero() {
             </a>
             <a
               href="#como-funciona"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("como-funciona", "center");
+              }}
               className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/[0.12] px-7 py-3.5 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-xl transition-all duration-200 hover:border-white/40 hover:bg-white/[0.2] active:scale-[0.98]"
             >
               Como funciona
