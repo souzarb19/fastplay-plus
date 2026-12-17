@@ -12,6 +12,7 @@ interface MediaItem {
   badge?: string;
   quality: string;
   image: string;
+  logo?: string;
   previewVideo: string;
 }
 
@@ -69,6 +70,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       badge: "AO VIVO",
       quality: "4K",
       image: "/fastplay-plus/sports/brasileirao.jpg",
+      logo: "/fastplay-plus/sports/logo-brasileirao.png",
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
   ],
@@ -183,6 +185,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       badge: "AO VIVO",
       quality: "4K",
       image: "/fastplay-plus/sports/brasileirao.jpg",
+      logo: "/fastplay-plus/sports/logo-brasileirao.png",
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
     {
@@ -192,6 +195,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       badge: "AO VIVO",
       quality: "4K HDR",
       image: "/fastplay-plus/sports/premier-league.jpg",
+      logo: "/fastplay-plus/sports/logo-premier.png",
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
     {
@@ -201,6 +205,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       badge: "AO VIVO",
       quality: "4K HDR",
       image: "/fastplay-plus/sports/f1.jpg",
+      logo: "/fastplay-plus/sports/logo-f1.png",
       previewVideo: "https://assets.mixkit.co/videos/35540/35540-720.mp4",
     },
     {
@@ -210,6 +215,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       badge: "AO VIVO",
       quality: "4K",
       image: "/fastplay-plus/sports/nba.jpg",
+      logo: "/fastplay-plus/sports/logo-nba.png",
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
     {
@@ -228,6 +234,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       badge: "AO VIVO",
       quality: "4K HDR",
       image: "/fastplay-plus/sports/champions-league.jpg",
+      logo: "/fastplay-plus/sports/logo-champions.png",
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
   ],
@@ -543,14 +550,25 @@ export function NetflixHero() {
                   </span>
                 </div>
 
-                {/* Title & Meta */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5">
-                  <p className="truncate text-base font-extrabold text-white sm:text-lg">
-                    {item.title}
-                  </p>
-                  <p className="mt-0.5 truncate text-xs text-neutral-300 sm:text-sm">
-                    {item.meta}
-                  </p>
+                {/* Title, Meta & Official League Logo Badge */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+                  <div className="min-w-0">
+                    <p className="truncate text-base font-extrabold text-white sm:text-lg">
+                      {item.title}
+                    </p>
+                    <p className="mt-0.5 truncate text-xs text-neutral-300 sm:text-sm">
+                      {item.meta}
+                    </p>
+                  </div>
+                  {item.logo && (
+                    <div className="flex h-10 shrink-0 items-center justify-center rounded-lg bg-white/95 px-2.5 py-1.5 shadow-lg">
+                      <img
+                        src={item.logo}
+                        alt={`Logo ${item.title}`}
+                        className="h-full max-w-[68px] object-contain"
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
             );
