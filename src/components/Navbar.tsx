@@ -41,14 +41,14 @@ export function Navbar() {
 
         <nav className="hidden items-center gap-8 text-sm font-medium text-neutral-300 md:flex">
           <a
-            href="#catalogo"
+            href="#grade"
             onClick={(e) => {
               e.preventDefault();
-              scrollToSection("catalogo", "center");
+              scrollToSection("grade", "center");
             }}
             className="transition hover:text-white"
           >
-            Catálogo
+            Canais
           </a>
           <a
             href="#como-funciona"

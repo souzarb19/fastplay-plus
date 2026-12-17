@@ -9,7 +9,6 @@ import { ChannelGuideSection } from "@/components/ChannelGuideSection";
 import { DevicesSection } from "@/components/DevicesSection";
 import { FaqSection } from "@/components/FaqSection";
 import { FunnelSections } from "@/components/FunnelSections";
-import { ImageAccordion } from "@/components/ImageAccordion";
 import { Navbar } from "@/components/Navbar";
 import { NetflixHero } from "@/components/NetflixHero";
 import { OrbitaplayGuideSection } from "@/components/OrbitaplayGuideSection";
@@ -57,28 +56,6 @@ export default function Home() {
       <main>
         {/* Interactive Netflix-Style Hero with Real Movies & Series */}
         <NetflixHero />
-
-        {/* Interactive Image Accordion */}
-        <section id="catalogo" className="border-t border-white/10 py-20 sm:py-24">
-          <div className="mx-auto max-w-6xl px-6">
-            <ScrollReveal>
-              <div className="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-                <div>
-                  <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                    Explore por categoria
-                  </h2>
-                  <p className="mt-1 text-sm text-neutral-400">
-                    Passe o mouse ou toque para descobrir tudo o que está disponível.
-                  </p>
-                </div>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal delay={0.1}>
-              <ImageAccordion />
-            </ScrollReveal>
-          </div>
-        </section>
 
         {/* Live Channel Guide & Search */}
         <ChannelGuideSection />
