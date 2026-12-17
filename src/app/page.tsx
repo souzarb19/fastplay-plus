@@ -1,14 +1,11 @@
 import {
   Headphones,
-  Laptop,
-  Monitor,
   Play,
   ShieldCheck,
-  Smartphone,
-  Tv,
   Wifi,
   Zap,
 } from "lucide-react";
+import { DevicesSection } from "@/components/DevicesSection";
 import { FaqSection } from "@/components/FaqSection";
 import { FunnelSections } from "@/components/FunnelSections";
 import { ImageAccordion } from "@/components/ImageAccordion";
@@ -45,13 +42,6 @@ const benefits = [
     title: "Suporte Rápido",
     description: "Atendimento humanizado via WhatsApp para configurar em poucos minutos.",
   },
-];
-
-const devices = [
-  { icon: Tv, name: "Smart TVs", detail: "Samsung, LG, Android TV e Roku" },
-  { icon: Smartphone, name: "Celulares", detail: "Android e iOS" },
-  { icon: Monitor, name: "TV Box & Sticks", detail: "Fire TV, Chromecast e Apple TV" },
-  { icon: Laptop, name: "Computadores", detail: "Windows e Mac no navegador" },
 ];
 
 export default function Home() {
@@ -128,7 +118,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Benefits & Devices */}
+        {/* Dedicated Large Animated Devices Section */}
+        <DevicesSection />
+
+        {/* Benefits Strip */}
         <section className="border-t border-white/10 py-24">
           <div className="w-full px-6 sm:px-10 lg:px-14">
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -143,25 +136,6 @@ export default function Home() {
                   </div>
                 </ScrollReveal>
               ))}
-            </div>
-
-            <div id="dispositivos" className="mt-20 border-t border-white/10 pt-16">
-              <ScrollReveal>
-                <p className="text-center text-xs font-bold tracking-[0.2em] text-neutral-500 uppercase">
-                  Assista onde quiser
-                </p>
-              </ScrollReveal>
-              <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
-                {devices.map((device, idx) => (
-                  <ScrollReveal key={device.name} delay={idx * 0.05}>
-                    <div className="flex flex-col items-center text-center">
-                      <device.icon className="mb-3 h-6 w-6 text-neutral-300" />
-                      <p className="text-sm font-semibold text-white">{device.name}</p>
-                      <p className="mt-1 text-xs text-neutral-500">{device.detail}</p>
-                    </div>
-                  </ScrollReveal>
-                ))}
-              </div>
             </div>
           </div>
         </section>

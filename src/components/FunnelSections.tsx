@@ -1,3 +1,5 @@
+"use client";
+
 import { ReviewsSection } from "./ReviewsSection";
 import { ScrollReveal } from "./ScrollReveal";
 
@@ -87,6 +89,14 @@ export function FunnelSections() {
                   </a>
                   <a
                     href="#dispositivos"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const el = document.getElementById("dispositivos");
+                      if (el) {
+                        el.scrollIntoView({ behavior: "smooth", block: "center" });
+                        window.history.replaceState(null, "", "#dispositivos");
+                      }
+                    }}
                     className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/[0.12] px-7 py-4 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-xl transition-all duration-200 hover:border-white/40 hover:bg-white/[0.2] active:scale-[0.98]"
                   >
                     Ver dispositivos
