@@ -1,10 +1,4 @@
-import {
-  Headphones,
-  Play,
-  ShieldCheck,
-  Wifi,
-  Zap,
-} from "lucide-react";
+import { Play } from "lucide-react";
 import { ChannelGuideSection } from "@/components/ChannelGuideSection";
 import { DevicesSection } from "@/components/DevicesSection";
 import { FaqSection } from "@/components/FaqSection";
@@ -23,29 +17,6 @@ function getWhatsAppLink() {
   const text = "Olá! Quero saber mais sobre os planos da FastPlay+.";
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
-
-const benefits = [
-  {
-    icon: ShieldCheck,
-    title: "100% Legalizado",
-    description: "Distribuição oficial licenciada, sem bloqueios e com segurança total.",
-  },
-  {
-    icon: Zap,
-    title: "Estabilidade em 4K",
-    description: "Servidores no Brasil com baixa latência para assistir ao vivo sem travar.",
-  },
-  {
-    icon: Wifi,
-    title: "Zero Cabos",
-    description: "Sem antenas nem visita técnica. Conecte na sua internet e dê play.",
-  },
-  {
-    icon: Headphones,
-    title: "Suporte Rápido",
-    description: "Atendimento humanizado via WhatsApp para configurar em poucos minutos.",
-  },
-];
 
 export default function Home() {
   return (
@@ -78,25 +49,6 @@ export default function Home() {
 
         {/* Interactive 30-Second Orbitaplay Installation Guide by Device */}
         <OrbitaplayGuideSection />
-
-        {/* Benefits Strip */}
-        <section className="border-t border-white/10 py-24">
-          <div className="w-full px-6 sm:px-10 lg:px-14">
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-              {benefits.map((item, idx) => (
-                <ScrollReveal key={item.title} delay={idx * 0.06}>
-                  <div>
-                    <item.icon className="mb-4 h-6 w-6 text-[#e50914]" />
-                    <h3 className="text-base font-bold text-white">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-neutral-400">
-                      {item.description}
-                    </p>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* FAQ */}
         <section id="faq" className="border-t border-white/10 py-24">
