@@ -1,4 +1,4 @@
-import { Check, Star, X } from "lucide-react";
+import { ReviewsSection } from "./ReviewsSection";
 import { ScrollReveal } from "./ScrollReveal";
 
 const BASE_PATH = "/fastplay-plus";
@@ -24,35 +24,6 @@ const steps = [
 ];
 
 const tvPlatforms = ["Samsung TV", "LG webOS", "Android TV", "Roku", "Fire TV"];
-
-const comparisons = [
-  { feature: "Sem cabos, antenas ou visita técnica" },
-  { feature: "Sem fidelidade e sem multa de cancelamento" },
-  { feature: "Qualidade Full HD e 4K" },
-  { feature: "Ativação imediata em até 5 minutos" },
-  { feature: "Smart TV, celular, TV Box e computador" },
-];
-
-const testimonials = [
-  {
-    name: "Rafael Mendes",
-    city: "São Paulo, SP",
-    quote:
-      "Cancelei minha TV a cabo de quase R$ 200. A imagem na FastPlay+ é super nítida e não travou nem na final do campeonato.",
-  },
-  {
-    name: "Camila Ferreira",
-    city: "Belo Horizonte, MG",
-    quote:
-      "Ativação em menos de 5 minutos pelo WhatsApp. O suporte ajudou a configurar tudo na TV da sala e no celular.",
-  },
-  {
-    name: "Diego Oliveira",
-    city: "Curitiba, PR",
-    quote:
-      "Serviço legalizado que funciona de verdade. Uso o plano Plus 4K em casa e vale cada centavo.",
-  },
-];
 
 export function FunnelSections() {
   return (
@@ -128,13 +99,11 @@ export function FunnelSections() {
             <div className="lg:col-span-7">
               <ScrollReveal delay={0.12}>
                 <div className="relative w-full">
-                  {/* Subtle Ambient Purple + Crimson Cinema Glow */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] bg-gradient-to-tr from-[#6a46f0]/25 via-[#e50914]/15 to-[#6a46f0]/20 blur-3xl"
                   />
 
-                  {/* Sleek Thin-Bezel Smart TV Frame */}
                   <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#09090d] p-2.5 shadow-[0_30px_90px_rgba(0,0,0,0.9)] ring-1 ring-white/5 sm:p-3">
                     <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
                       <video
@@ -150,10 +119,8 @@ export function FunnelSections() {
                     </div>
                   </div>
 
-                  {/* Subtle TV Stand Accent */}
                   <div className="mx-auto h-2 w-40 rounded-b-full bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
-                  {/* Compatible TV Platforms Pills */}
                   <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                     {tvPlatforms.map((platform) => (
                       <span
@@ -171,83 +138,8 @@ export function FunnelSections() {
         </div>
       </section>
 
-      {/* Clean Comparison Table */}
-      <section className="border-t border-white/10 py-24">
-        <div className="mx-auto max-w-3xl px-6">
-          <ScrollReveal>
-            <div className="mx-auto max-w-xl text-center">
-              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                FastPlay+ vs. TV a Cabo
-              </h2>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.1}>
-            <div className="mt-12 overflow-hidden rounded-xl border border-white/10 bg-[#0d0d10]">
-              <div className="grid grid-cols-12 border-b border-white/10 px-6 py-4 text-xs font-bold tracking-wider uppercase">
-                <div className="col-span-6 text-neutral-500">Benefício</div>
-                <div className="col-span-3 text-center text-[#e50914]">FastPlay+</div>
-                <div className="col-span-3 text-center text-neutral-500">TV a Cabo</div>
-              </div>
-              <div className="divide-y divide-white/10">
-                {comparisons.map((row) => (
-                  <div
-                    key={row.feature}
-                    className="grid grid-cols-12 items-center px-6 py-4 text-sm"
-                  >
-                    <div className="col-span-6 pr-2 text-neutral-200">{row.feature}</div>
-                    <div className="col-span-3 flex justify-center">
-                      <Check className="h-4 w-4 text-[#e50914]" />
-                    </div>
-                    <div className="col-span-3 flex justify-center">
-                      <X className="h-4 w-4 text-neutral-600" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Minimal Testimonials */}
-      <section className="border-t border-white/10 py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <ScrollReveal>
-            <div className="mx-auto max-w-xl text-center">
-              <p className="text-xs font-bold tracking-[0.2em] text-[#e50914] uppercase">
-                Avaliação 4.9 / 5.0
-              </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                O que dizem nossos assinantes
-              </h2>
-            </div>
-          </ScrollReveal>
-
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {testimonials.map((t, idx) => (
-              <ScrollReveal key={t.name} delay={idx * 0.08}>
-                <div className="flex h-full flex-col justify-between rounded-xl border border-white/10 bg-[#0d0d10] p-6">
-                  <div>
-                    <div className="mb-4 flex gap-1 text-[#e50914]">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                      ))}
-                    </div>
-                    <p className="text-sm leading-relaxed text-neutral-300">
-                      &ldquo;{t.quote}&rdquo;
-                    </p>
-                  </div>
-                  <div className="mt-6 pt-4">
-                    <p className="text-sm font-semibold text-white">{t.name}</p>
-                    <p className="text-xs text-neutral-500">{t.city}</p>
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Apple / Netflix Style Animated Reviews Section (right after Como funciona) */}
+      <ReviewsSection />
     </>
   );
 }

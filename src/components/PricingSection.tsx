@@ -99,46 +99,64 @@ export function PricingSection() {
 
   return (
     <div>
-      {/* Billing Toggle */}
-      <div className="mt-8 flex items-center justify-center gap-3">
-        <span
-          className={`text-sm font-semibold transition ${
-            !isAnnual ? "text-white" : "text-neutral-500"
-          }`}
-        >
-          Mensal
-        </span>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={isAnnual}
-          onClick={() => setIsAnnual((prev) => !prev)}
-          className={`relative inline-flex h-7 w-14 cursor-pointer items-center rounded-full border transition-colors ${
-            isAnnual
-              ? "border-[#e50914] bg-[#e50914]"
-              : "border-white/20 bg-white/10"
-          }`}
-        >
+      {/* Hero-Scale Left-Aligned Header + Apple Billing Toggle */}
+      <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-semibold text-neutral-200 backdrop-blur-md sm:text-sm">
+            <ShieldCheck className="h-4 w-4 text-[#e50914]" />
+            <span>Garantia de 7 dias · Ativação imediata</span>
+          </div>
+
+          <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl lg:leading-[1.04]">
+            Escolha o plano ideal para você.
+          </h2>
+
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg lg:text-xl">
+            Sem multas, sem fidelidade e com suporte dedicado no WhatsApp todos os dias.
+          </p>
+        </div>
+
+        {/* Billing Toggle */}
+        <div className="inline-flex w-fit items-center gap-4 rounded-full border border-white/15 bg-white/[0.05] px-5 py-3 backdrop-blur-xl">
           <span
-            className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
-              isAnnual ? "translate-x-7" : "translate-x-1"
+            className={`text-sm font-semibold transition sm:text-base ${
+              !isAnnual ? "text-white" : "text-neutral-500"
             }`}
-          />
-        </button>
-        <span
-          className={`text-sm font-semibold transition ${
-            isAnnual ? "text-white" : "text-neutral-500"
-          }`}
-        >
-          Anual{" "}
-          <span className="ml-1 rounded bg-[#e50914]/20 px-2 py-0.5 text-xs font-bold text-[#ff4d57]">
-            -20% OFF
+          >
+            Mensal
           </span>
-        </span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={isAnnual}
+            onClick={() => setIsAnnual((prev) => !prev)}
+            className={`relative inline-flex h-8 w-16 cursor-pointer items-center rounded-full border transition-colors ${
+              isAnnual
+                ? "border-[#e50914] bg-[#e50914]"
+                : "border-white/20 bg-white/15"
+            }`}
+          >
+            <span
+              className={`inline-block h-6 w-6 transform rounded-full bg-white shadow transition-transform ${
+                isAnnual ? "translate-x-8" : "translate-x-1"
+              }`}
+            />
+          </button>
+          <span
+            className={`flex items-center gap-2 text-sm font-semibold transition sm:text-base ${
+              isAnnual ? "text-white" : "text-neutral-500"
+            }`}
+          >
+            Anual
+            <span className="rounded-full bg-[#e50914]/20 px-2.5 py-0.5 text-xs font-bold text-[#ff4d57]">
+              -20% OFF
+            </span>
+          </span>
+        </div>
       </div>
 
-      {/* Pricing Cards */}
-      <div className="mt-14 grid items-center gap-6 lg:grid-cols-3 lg:gap-0">
+      {/* Pricing Cards — Larger Typography & Elevated Popular Center Card */}
+      <div className="mt-16 grid items-stretch gap-8 lg:grid-cols-3 lg:items-center lg:gap-0">
         {plans.map((plan, idx) => {
           const price = isAnnual ? plan.annualPrice : plan.monthlyPrice;
           return (
@@ -148,47 +166,50 @@ export function PricingSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className={`relative flex flex-col overflow-hidden rounded-2xl border p-8 ${
+              className={`relative flex flex-col overflow-hidden rounded-3xl border p-8 sm:p-10 ${
                 plan.popular
-                  ? "z-10 border-[#e50914] bg-[#121216] shadow-2xl shadow-red-950/30 lg:-my-6 lg:py-12"
-                  : "border-white/10 bg-[#0b0b0e]"
+                  ? "z-10 border-[#e50914] bg-[#121216] shadow-2xl shadow-red-950/35 lg:-my-6 lg:py-14"
+                  : "border-white/12 bg-[#0b0b0e]"
               }`}
             >
               {plan.popular && (
-                <div className="absolute top-0 right-0 inline-flex items-center gap-1 rounded-bl-xl bg-[#e50914] px-3.5 py-1.5 text-xs font-extrabold tracking-wide text-white">
+                <div className="absolute top-0 right-0 inline-flex items-center gap-1.5 rounded-bl-2xl bg-[#e50914] px-4 py-2 text-xs font-extrabold tracking-wide text-white">
                   <Star className="h-3.5 w-3.5 fill-current" />
                   Popular
                 </div>
               )}
 
-              <p className="text-center text-xs font-bold tracking-[0.2em] text-neutral-400 uppercase">
+              <p className="text-center text-sm font-bold tracking-[0.22em] text-neutral-400 uppercase">
                 {plan.name}
               </p>
 
-              <div className="mt-5 flex items-baseline justify-center gap-1">
-                <span className="text-base font-semibold text-neutral-400">R$</span>
+              <div className="mt-6 flex items-baseline justify-center gap-1.5">
+                <span className="text-xl font-semibold text-neutral-400">R$</span>
                 <motion.span
                   key={`${plan.name}-${isAnnual}`}
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25 }}
-                  className="text-5xl font-extrabold tracking-tight text-white"
+                  className="text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl"
                 >
                   {formatPrice(price)}
                 </motion.span>
-                <span className="text-sm text-neutral-400">/mês</span>
+                <span className="text-base text-neutral-400">/mês</span>
               </div>
 
-              <p className="mt-2 text-center text-xs text-neutral-500">
+              <p className="mt-2.5 text-center text-sm text-neutral-500">
                 {isAnnual ? "cobrado anualmente" : "cobrado mensalmente"}
               </p>
 
-              <p className="mt-4 text-center text-sm text-neutral-400">{plan.description}</p>
+              <p className="mt-5 text-center text-base text-neutral-300">{plan.description}</p>
 
-              <ul className="mt-8 flex-1 space-y-3.5 border-t border-white/10 pt-6">
+              <ul className="mt-8 flex-1 space-y-4 border-t border-white/10 pt-8">
                 {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3 text-sm text-neutral-300">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#e50914]" />
+                  <li
+                    key={feature}
+                    className="flex items-start gap-3 text-base text-neutral-200"
+                  >
+                    <Check className="mt-1 h-5 w-5 shrink-0 text-[#e50914]" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -197,10 +218,10 @@ export function PricingSection() {
               <button
                 type="button"
                 onClick={() => setSelectedPlan(plan)}
-                className={`mt-8 inline-flex cursor-pointer items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold tracking-[-0.01em] transition-all duration-200 active:scale-[0.98] ${
+                className={`mt-10 inline-flex cursor-pointer items-center justify-center rounded-full px-7 py-4 text-base font-semibold tracking-[-0.01em] transition-all duration-200 active:scale-[0.98] ${
                   plan.popular
-                    ? "bg-white text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(0,0,0,0.4)] hover:bg-white/90"
-                    : "border border-white/20 bg-white/[0.1] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-xl hover:border-white/35 hover:bg-white/[0.18]"
+                    ? "bg-white text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_rgba(0,0,0,0.45)] hover:bg-white/90"
+                    : "border border-white/25 bg-white/[0.1] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-xl hover:border-white/40 hover:bg-white/[0.18]"
                 }`}
               >
                 Assinar {plan.name}

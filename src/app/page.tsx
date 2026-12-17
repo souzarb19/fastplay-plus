@@ -118,12 +118,19 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Funnel: 3 Steps, Comparison & Testimonials */}
+        {/* Funnel: Como funciona (Orbitaplay) + Animated Apple/Netflix Reviews */}
         <FunnelSections />
+
+        {/* Pricing Plans — Right After Reviews, Full-Width Hero Scale */}
+        <section id="planos" className="border-t border-white/10 py-28 sm:py-36">
+          <div className="w-full px-6 sm:px-10 lg:px-14">
+            <PricingSection />
+          </div>
+        </section>
 
         {/* Benefits & Devices */}
         <section className="border-t border-white/10 py-24">
-          <div className="mx-auto max-w-6xl px-6">
+          <div className="w-full px-6 sm:px-10 lg:px-14">
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
               {benefits.map((item, idx) => (
                 <ScrollReveal key={item.title} delay={idx * 0.06}>
@@ -156,24 +163,6 @@ export default function Home() {
                 ))}
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* Pricing Plans */}
-        <section id="planos" className="border-t border-white/10 py-24">
-          <div className="mx-auto max-w-6xl px-6">
-            <ScrollReveal>
-              <div className="mx-auto max-w-xl text-center">
-                <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  Escolha o plano ideal para você
-                </h2>
-                <p className="mt-3 text-sm text-neutral-400 sm:text-base">
-                  Ativação imediata, suporte dedicado e garantia de 7 dias.
-                </p>
-              </div>
-            </ScrollReveal>
-
-            <PricingSection />
           </div>
         </section>
 
