@@ -84,18 +84,18 @@ export function DevicesSection() {
 
               <div>
                 <div className="flex items-center justify-between gap-3">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/15 bg-white/[0.07] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-transform duration-300 group-hover:scale-110 group-hover:border-[#e50914]/50 group-hover:text-[#ff4d57]">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#e50914]/35 bg-[#e50914]/15 text-[#e50914] shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_0_24px_rgba(229,9,20,0.2)] transition-all duration-300 group-hover:scale-110 group-hover:border-[#e50914]/65 group-hover:bg-[#e50914]/25 group-hover:text-[#ff3b45]">
                     <device.icon className="h-8 w-8" />
                   </div>
-                  <span className="rounded-full border border-white/15 bg-black/50 px-3 py-1 text-xs font-semibold text-neutral-300">
+                  <span className="rounded-full border border-[#e50914]/25 bg-[#e50914]/10 px-3 py-1 text-xs font-semibold text-[#ff5c66]">
                     {device.tag}
                   </span>
                 </div>
 
-                <h3 className="mt-8 text-2xl font-extrabold tracking-tight text-white">
+                <h3 className="mt-8 text-2xl font-extrabold tracking-tight text-[#e50914] transition-colors duration-300 group-hover:text-[#ff3b45]">
                   {device.name}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-neutral-400">
+                <p className="mt-3 text-base leading-relaxed text-neutral-300">
                   {device.detail}
                 </p>
               </div>
