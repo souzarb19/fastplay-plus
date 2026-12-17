@@ -1,23 +1,29 @@
 import { Check, Star, X } from "lucide-react";
 import { ScrollReveal } from "./ScrollReveal";
 
+const BASE_PATH = "/fastplay-plus";
+
 const steps = [
   {
     number: "01",
     title: "Escolha seu plano",
-    description: "Selecione 1, 2 ou 4 telas no plano mensal ou anual com 20% de desconto.",
+    description: "Selecione 1, 2 ou 4 telas no plano mensal ou anual sem fidelidade.",
   },
   {
     number: "02",
-    title: "Confirme em segundos",
-    description: "Pagamento facilitado via Pix ou cartão, sem burocracia e sem fidelidade.",
+    title: "Instale o Orbitaplay",
+    description:
+      "Baixe gratuitamente na loja da sua Smart TV, Fire Stick, TV Box ou celular.",
   },
   {
     number: "03",
     title: "Dê play em 5 minutos",
-    description: "Receba seu acesso e o passo a passo direto no WhatsApp e comece a assistir.",
+    description:
+      "Receba seu acesso pronto no WhatsApp e comece a assistir em 4K.",
   },
 ];
+
+const tvPlatforms = ["Samsung TV", "LG webOS", "Android TV", "Roku", "Fire TV"];
 
 const comparisons = [
   { feature: "Sem cabos, antenas ou visita técnica" },
@@ -51,34 +57,116 @@ const testimonials = [
 export function FunnelSections() {
   return (
     <>
-      {/* How It Works in 3 Steps */}
-      <section id="como-funciona" className="border-t border-white/10 py-24">
+      {/* How It Works — Split Showcase with Official Orbitaplay Smart TV Mockup */}
+      <section id="como-funciona" className="border-t border-white/10 py-24 sm:py-28">
         <div className="mx-auto max-w-6xl px-6">
-          <ScrollReveal>
-            <div className="mx-auto max-w-xl text-center">
-              <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Como funciona
-              </h2>
-              <p className="mt-3 text-sm text-neutral-400 sm:text-base">
-                Três passos simples para começar a assistir.
-              </p>
-            </div>
-          </ScrollReveal>
+          <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
+            {/* Left Column: Orbitaplay Badge, 3 Steps & Apple-Style Buttons */}
+            <div className="lg:col-span-5">
+              <ScrollReveal>
+                <a
+                  href="https://www.orbitaplay.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-neutral-200 backdrop-blur-md transition hover:border-white/30 hover:bg-white/[0.1]"
+                >
+                  <img
+                    src={`${BASE_PATH}/orbitaplay/icon.png`}
+                    alt="Orbitaplay"
+                    className="h-4 w-4 rounded-sm"
+                  />
+                  <span>App Recomendado · Orbitaplay</span>
+                </a>
 
-          <div className="mt-16 grid gap-10 md:grid-cols-3">
-            {steps.map((step, idx) => (
-              <ScrollReveal key={step.number} delay={idx * 0.08}>
-                <div className="border-t border-white/15 pt-6">
-                  <span className="text-xs font-extrabold tracking-widest text-[#e50914]">
-                    PASSO {step.number}
-                  </span>
-                  <h3 className="mt-3 text-lg font-bold text-white">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-400">
-                    {step.description}
-                  </p>
+                <h2 className="mt-6 text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.08]">
+                  Como funciona na prática.
+                </h2>
+
+                <p className="mt-4 text-sm leading-relaxed text-neutral-400 sm:text-base">
+                  Seu plano FastPlay+ roda direto no aplicativo{" "}
+                  <strong className="font-semibold text-neutral-200">Orbitaplay</strong> — rápido,
+                  organizado e disponível nas principais Smart TVs.
+                </p>
+              </ScrollReveal>
+
+              <div className="mt-8 divide-y divide-white/10">
+                {steps.map((step, idx) => (
+                  <ScrollReveal key={step.number} delay={idx * 0.08}>
+                    <div className="py-5 first:pt-2">
+                      <p className="text-sm font-bold text-white">
+                        <span className="text-[#e50914]">PASSO {step.number}</span>
+                        <span className="mx-2 text-neutral-600">—</span>
+                        {step.title}
+                      </p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-neutral-400">
+                        {step.description}
+                      </p>
+                    </div>
+                  </ScrollReveal>
+                ))}
+              </div>
+
+              <ScrollReveal delay={0.25}>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <a
+                    href="#planos"
+                    className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3 text-sm font-semibold tracking-[-0.01em] text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(0,0,0,0.45)] transition-all duration-200 hover:bg-white/90 active:scale-[0.98]"
+                  >
+                    Escolher Plano
+                  </a>
+                  <a
+                    href="#dispositivos"
+                    className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/[0.1] px-6 py-3 text-sm font-semibold tracking-[-0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-xl transition-all duration-200 hover:border-white/35 hover:bg-white/[0.18] active:scale-[0.98]"
+                  >
+                    Ver dispositivos
+                  </a>
                 </div>
               </ScrollReveal>
-            ))}
+            </div>
+
+            {/* Right Column: Backlit Smart TV Running Official Orbitaplay Demo */}
+            <div className="lg:col-span-7">
+              <ScrollReveal delay={0.12}>
+                <div className="relative">
+                  {/* Subtle Ambient Purple + Crimson Cinema Glow */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-tr from-[#6a46f0]/25 via-[#e50914]/15 to-[#6a46f0]/20 blur-3xl"
+                  />
+
+                  {/* Sleek Thin-Bezel Smart TV Frame */}
+                  <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#09090d] p-2 shadow-[0_25px_70px_rgba(0,0,0,0.85)] ring-1 ring-white/5">
+                    <div className="relative aspect-video overflow-hidden rounded-xl bg-black">
+                      <video
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        poster={`${BASE_PATH}/orbitaplay/app-demo.jpg`}
+                        className="h-full w-full object-cover"
+                      >
+                        <source src={`${BASE_PATH}/orbitaplay/app-demo.mp4`} type="video/mp4" />
+                      </video>
+                    </div>
+                  </div>
+
+                  {/* Subtle TV Stand Accent */}
+                  <div className="mx-auto h-1.5 w-28 rounded-b-full bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
+                  {/* Compatible TV Platforms Pills */}
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+                    {tvPlatforms.map((platform) => (
+                      <span
+                        key={platform}
+                        className="rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-medium text-neutral-300 backdrop-blur-md"
+                      >
+                        {platform}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </ScrollReveal>
+            </div>
           </div>
         </div>
       </section>

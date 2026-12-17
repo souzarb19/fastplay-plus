@@ -138,7 +138,7 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="mt-20 border-t border-white/10 pt-16">
+            <div id="dispositivos" className="mt-20 border-t border-white/10 pt-16">
               <ScrollReveal>
                 <p className="text-center text-xs font-bold tracking-[0.2em] text-neutral-500 uppercase">
                   Assista onde quiser
