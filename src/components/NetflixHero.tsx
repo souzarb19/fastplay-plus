@@ -64,12 +64,11 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
     },
     {
       id: "futebol-ao-vivo",
-      title: "Futebol ao Vivo",
-      meta: "Brasileirão & Champions",
+      title: "Brasileirão Série A",
+      meta: "Futebol Brasileiro · Ao Vivo",
       badge: "AO VIVO",
       quality: "4K",
-      image:
-        "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1280&q=80",
+      image: "/fastplay-plus/sports/brasileirao.jpg",
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
   ],
@@ -183,8 +182,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Futebol Brasileiro · Ao Vivo",
       badge: "AO VIVO",
       quality: "4K",
-      image:
-        "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1280&q=80",
+      image: "/fastplay-plus/sports/brasileirao.jpg",
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
     {
@@ -193,8 +191,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Campeonato Inglês · Ao Vivo",
       badge: "AO VIVO",
       quality: "4K HDR",
-      image:
-        "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1280&q=80",
+      image: "/fastplay-plus/sports/premier-league.jpg",
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
     {
@@ -203,8 +200,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Grande Prêmio · Ao Vivo",
       badge: "AO VIVO",
       quality: "4K HDR",
-      image:
-        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1280&q=80",
+      image: "/fastplay-plus/sports/f1.jpg",
       previewVideo: "https://assets.mixkit.co/videos/35540/35540-720.mp4",
     },
     {
@@ -213,8 +209,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Basquete · Temporada Regular",
       badge: "AO VIVO",
       quality: "4K",
-      image:
-        "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1280&q=80",
+      image: "/fastplay-plus/sports/nba.jpg",
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
     {
@@ -223,8 +218,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Tênis Internacional · Ao Vivo",
       badge: "AO VIVO",
       quality: "FULL HD",
-      image:
-        "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=1280&q=80",
+      image: "/fastplay-plus/sports/grand-slam.jpg",
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
     {
@@ -233,8 +227,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Liga dos Campeões · Ao Vivo",
       badge: "AO VIVO",
       quality: "4K HDR",
-      image:
-        "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1280&q=80",
+      image: "/fastplay-plus/sports/champions-league.jpg",
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
   ],
