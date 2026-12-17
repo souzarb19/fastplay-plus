@@ -17,22 +17,22 @@ export function ScrollReveal({
   direction = "up",
 }: ScrollRevealProps) {
   const offsets = {
-    up: { y: 32, x: 0 },
-    down: { y: -32, x: 0 },
-    left: { x: 32, y: 0 },
-    right: { x: -32, y: 0 },
+    up: { y: 42, x: 0 },
+    down: { y: -42, x: 0 },
+    left: { x: 42, y: 0 },
+    right: { x: -42, y: 0 },
     none: { x: 0, y: 0 },
   };
 
   return (
     <motion.div
-      initial={{ opacity: 0, ...offsets[direction] }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      initial={{ opacity: 0, scale: 0.985, ...offsets[direction] }}
+      whileInView={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.14 }}
       transition={{
-        duration: 0.6,
+        duration: 0.85,
         delay,
-        ease: [0.22, 1, 0.36, 1],
+        ease: [0.16, 1, 0.3, 1],
       }}
       className={className}
     >

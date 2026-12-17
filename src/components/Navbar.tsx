@@ -2,10 +2,21 @@
 
 export function scrollToSection(id: string, block: ScrollLogicalPosition = "center") {
   const el = document.getElementById(id);
-  if (el) {
+  if (!el) return;
+
+  const lenis = window.__lenis;
+  if (lenis) {
+    const rect = el.getBoundingClientRect();
+    const absoluteTop = rect.top + window.scrollY;
+    const offset =
+      block === "center"
+        ? Math.max(0, (window.innerHeight - rect.height) / 2)
+        : 80;
+    lenis.scrollTo(Math.max(0, absoluteTop - offset), { duration: 1.3 });
+  } else {
     el.scrollIntoView({ behavior: "smooth", block });
-    window.history.replaceState(null, "", `#${id}`);
   }
+  window.history.replaceState(null, "", `#${id}`);
 }
 
 export function Navbar() {
@@ -14,6 +25,14 @@ export function Navbar() {
       <div className="flex w-full items-center justify-between px-6 py-4 sm:px-10 lg:px-14">
         <a
           href="#"
+          onClick={(e) => {
+            e.preventDefault();
+            if (window.__lenis) {
+              window.__lenis.scrollTo(0, { duration: 1.2 });
+            } else {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
           className="flex items-center gap-1.5 text-xl font-black tracking-tighter uppercase"
         >
           <span className="text-white">FASTPLAY</span>
