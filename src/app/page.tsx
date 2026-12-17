@@ -5,13 +5,16 @@ import {
   Wifi,
   Zap,
 } from "lucide-react";
+import { ChannelGuideSection } from "@/components/ChannelGuideSection";
 import { DevicesSection } from "@/components/DevicesSection";
 import { FaqSection } from "@/components/FaqSection";
 import { FunnelSections } from "@/components/FunnelSections";
 import { ImageAccordion } from "@/components/ImageAccordion";
 import { Navbar } from "@/components/Navbar";
 import { NetflixHero } from "@/components/NetflixHero";
+import { OrbitaplayGuideSection } from "@/components/OrbitaplayGuideSection";
 import { PricingSection } from "@/components/PricingSection";
+import { SavingsCalculatorSection } from "@/components/SavingsCalculatorSection";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 
@@ -77,8 +80,14 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Live Channel Guide & Search */}
+        <ChannelGuideSection />
+
         {/* Funnel: Como funciona (Orbitaplay) + Animated Apple/Netflix Reviews */}
         <FunnelSections />
+
+        {/* Interactive Savings Calculator */}
+        <SavingsCalculatorSection />
 
         {/* Pricing Plans — Compact & Centered with Focal Middle Card */}
         <section id="planos" className="scroll-mt-20 border-t border-white/10 py-20 sm:py-24">
@@ -89,6 +98,9 @@ export default function Home() {
 
         {/* Dedicated Large Animated Devices Section */}
         <DevicesSection />
+
+        {/* Interactive 30-Second Orbitaplay Installation Guide by Device */}
+        <OrbitaplayGuideSection />
 
         {/* Benefits Strip */}
         <section className="border-t border-white/10 py-24">
