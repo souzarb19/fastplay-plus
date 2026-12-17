@@ -57,48 +57,48 @@ const testimonials = [
 export function FunnelSections() {
   return (
     <>
-      {/* How It Works — Split Showcase with Official Orbitaplay Smart TV Mockup */}
-      <section id="como-funciona" className="border-t border-white/10 py-24 sm:py-28">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
-            {/* Left Column: Orbitaplay Badge, 3 Steps & Apple-Style Buttons */}
+      {/* How It Works — Full-Width Hero-Scale Showcase with Official Orbitaplay Smart TV */}
+      <section id="como-funciona" className="border-t border-white/10 py-28 sm:py-36">
+        <div className="w-full px-6 sm:px-10 lg:px-14">
+          <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+            {/* Left Column: Far-Left Large Hero-Scale Copy & 3 Steps */}
             <div className="lg:col-span-5">
               <ScrollReveal>
                 <a
                   href="https://www.orbitaplay.app/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-xs font-semibold text-neutral-200 backdrop-blur-md transition hover:border-white/30 hover:bg-white/[0.1]"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-semibold text-neutral-200 backdrop-blur-md transition hover:border-white/30 hover:bg-white/[0.1] sm:text-sm"
                 >
                   <img
                     src={`${BASE_PATH}/orbitaplay/icon.png`}
                     alt="Orbitaplay"
-                    className="h-4 w-4 rounded-sm"
+                    className="h-5 w-5 rounded-sm"
                   />
                   <span>App Recomendado · Orbitaplay</span>
                 </a>
 
-                <h2 className="mt-6 text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.08]">
+                <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl lg:leading-[1.04]">
                   Como funciona na prática.
                 </h2>
 
-                <p className="mt-4 text-sm leading-relaxed text-neutral-400 sm:text-base">
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-neutral-300 sm:text-lg lg:text-xl">
                   Seu plano FastPlay+ roda direto no aplicativo{" "}
-                  <strong className="font-semibold text-neutral-200">Orbitaplay</strong> — rápido,
+                  <strong className="font-semibold text-white">Orbitaplay</strong> — rápido,
                   organizado e disponível nas principais Smart TVs.
                 </p>
               </ScrollReveal>
 
-              <div className="mt-8 divide-y divide-white/10">
+              <div className="mt-10 divide-y divide-white/10">
                 {steps.map((step, idx) => (
                   <ScrollReveal key={step.number} delay={idx * 0.08}>
-                    <div className="py-5 first:pt-2">
-                      <p className="text-sm font-bold text-white">
+                    <div className="py-6 first:pt-2">
+                      <p className="text-base font-bold text-white sm:text-lg">
                         <span className="text-[#e50914]">PASSO {step.number}</span>
                         <span className="mx-2 text-neutral-600">—</span>
                         {step.title}
                       </p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-neutral-400">
+                      <p className="mt-2 text-sm leading-relaxed text-neutral-400 sm:text-base">
                         {step.description}
                       </p>
                     </div>
@@ -107,16 +107,16 @@ export function FunnelSections() {
               </div>
 
               <ScrollReveal delay={0.25}>
-                <div className="mt-8 flex flex-wrap items-center gap-3">
+                <div className="mt-10 flex flex-wrap items-center gap-3.5">
                   <a
                     href="#planos"
-                    className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3 text-sm font-semibold tracking-[-0.01em] text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(0,0,0,0.45)] transition-all duration-200 hover:bg-white/90 active:scale-[0.98]"
+                    className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-[15px] font-semibold tracking-[-0.01em] text-black shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_28px_rgba(0,0,0,0.45)] transition-all duration-200 hover:bg-white/90 active:scale-[0.98]"
                   >
                     Escolher Plano
                   </a>
                   <a
                     href="#dispositivos"
-                    className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/[0.1] px-6 py-3 text-sm font-semibold tracking-[-0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-xl transition-all duration-200 hover:border-white/35 hover:bg-white/[0.18] active:scale-[0.98]"
+                    className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/[0.12] px-7 py-4 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-xl transition-all duration-200 hover:border-white/40 hover:bg-white/[0.2] active:scale-[0.98]"
                   >
                     Ver dispositivos
                   </a>
@@ -124,19 +124,19 @@ export function FunnelSections() {
               </ScrollReveal>
             </div>
 
-            {/* Right Column: Backlit Smart TV Running Official Orbitaplay Demo */}
+            {/* Right Column: Large Full-Scale Backlit Smart TV Running Official Orbitaplay Demo */}
             <div className="lg:col-span-7">
               <ScrollReveal delay={0.12}>
-                <div className="relative">
+                <div className="relative w-full">
                   {/* Subtle Ambient Purple + Crimson Cinema Glow */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-tr from-[#6a46f0]/25 via-[#e50914]/15 to-[#6a46f0]/20 blur-3xl"
+                    className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] bg-gradient-to-tr from-[#6a46f0]/25 via-[#e50914]/15 to-[#6a46f0]/20 blur-3xl"
                   />
 
                   {/* Sleek Thin-Bezel Smart TV Frame */}
-                  <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#09090d] p-2 shadow-[0_25px_70px_rgba(0,0,0,0.85)] ring-1 ring-white/5">
-                    <div className="relative aspect-video overflow-hidden rounded-xl bg-black">
+                  <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#09090d] p-2.5 shadow-[0_30px_90px_rgba(0,0,0,0.9)] ring-1 ring-white/5 sm:p-3">
+                    <div className="relative aspect-video overflow-hidden rounded-2xl bg-black">
                       <video
                         autoPlay
                         muted
@@ -151,14 +151,14 @@ export function FunnelSections() {
                   </div>
 
                   {/* Subtle TV Stand Accent */}
-                  <div className="mx-auto h-1.5 w-28 rounded-b-full bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                  <div className="mx-auto h-2 w-40 rounded-b-full bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
                   {/* Compatible TV Platforms Pills */}
-                  <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+                  <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                     {tvPlatforms.map((platform) => (
                       <span
                         key={platform}
-                        className="rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-medium text-neutral-300 backdrop-blur-md"
+                        className="rounded-full border border-white/15 bg-white/[0.06] px-5 py-2 text-xs font-medium text-neutral-300 backdrop-blur-md sm:text-sm"
                       >
                         {platform}
                       </span>
