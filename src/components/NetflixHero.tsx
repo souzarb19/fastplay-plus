@@ -500,10 +500,10 @@ export function NetflixHero() {
                     setHoveredId(item.id);
                   }
                 }}
-                className={`group relative aspect-video w-[290px] shrink-0 cursor-pointer overflow-hidden rounded-2xl border text-left transition-all duration-300 hover:z-20 hover:scale-[1.04] sm:w-[340px] lg:w-[390px] ${
+                className={`group relative aspect-video w-[290px] shrink-0 cursor-pointer overflow-hidden rounded-2xl text-left transition-all duration-300 hover:z-20 hover:scale-[1.04] sm:w-[340px] lg:w-[390px] ${
                   isSelected
-                    ? "border-white shadow-2xl shadow-black ring-2 ring-[#e50914]/70"
-                    : "border-white/15 opacity-90 hover:border-white/60 hover:opacity-100"
+                    ? "opacity-100 shadow-2xl shadow-black"
+                    : "opacity-85 hover:opacity-100"
                 }`}
               >
                 {/* High-contrast Thumbnail Poster */}
