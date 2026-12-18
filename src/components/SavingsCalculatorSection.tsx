@@ -19,7 +19,7 @@ const services: ServiceItem[] = [
   { id: "series", label: "Streaming de Séries", price: 44, defaultChecked: false },
 ];
 
-const FASTPLAY_PRICE = 69.9;
+const FASTPLAY_PRICE = 27.89;
 
 export function SavingsCalculatorSection() {
   const [selectedIds, setSelectedIds] = useState<string[]>(
@@ -45,10 +45,10 @@ export function SavingsCalculatorSection() {
 
   const recommendedPlan =
     selectedIds.length >= 4
-      ? "Família Max (4 telas)"
+      ? "Anual · 2 Telas (R$ 380/ano)"
       : selectedIds.length >= 2
-        ? "Plus 4K (2 telas)"
-        : "Essencial (1 tela)";
+        ? "Trimestral · 1 Tela (R$ 73,90)"
+        : "Mensal · 1 Tela (R$ 27,89/mês)";
 
   return (
     <section id="economia" className="border-t border-white/10 py-28 sm:py-36">
@@ -161,8 +161,8 @@ export function SavingsCalculatorSection() {
 
                 <div>
                   <div className="flex items-center justify-between text-sm">
-                    <span className="font-semibold text-white">FastPlay+ Plus 4K:</span>
-                    <span className="font-bold text-white">R$ 69,90/mês</span>
+                    <span className="font-semibold text-white">FastPlay+ Mensal (1 Tela):</span>
+                    <span className="font-bold text-white">R$ 27,89/mês</span>
                   </div>
                   <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-white/10">
                     <motion.div

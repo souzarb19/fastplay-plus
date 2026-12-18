@@ -52,8 +52,8 @@
 
 ---
 
-## 4. Próxima Alteração Pendente (Pronta para Aplicar!)
-O usuário pediu para atualizar a seção de **Planos** (`src/components/PricingSection.tsx`) trocando o toggle atual para **`1 Tela` / `2 Telas`** (mantendo o visual preto + vermelho `#e50914` + estilo Apple já aprovado na prévia) com os **valores exatos abaixo**:
+## 4. Tabela de Planos Aplicada (`src/components/PricingSection.tsx`)
+Seção atualizada com toggle **`1 Tela` / `2 Telas`** mantendo o layout centralizado com selo `★ MAIS ESCOLHIDO` no canto superior direito do card central (**Trimestral**) e valores sincronizados na `SavingsCalculatorSection.tsx`:
 
 ### Valores de `1 Tela`
 | Plano | Badge | Subtítulo | De | Por |
