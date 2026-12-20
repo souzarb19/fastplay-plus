@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Play, VolumeX } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { scrollToSection } from "./Navbar";
 
@@ -332,7 +332,7 @@ export function NetflixHero() {
   }
 
   return (
-    <section className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden pt-20 pb-8">
+    <section className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden pt-24 pb-8 sm:pt-28">
       {/* Full-Bleed Auto-Rotating High-Contrast Backdrop */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-black">
         <AnimatePresence mode="sync">
@@ -423,8 +423,8 @@ export function NetflixHero() {
         </div>
       </div>
 
-      {/* Full-Width Netflix-Style Menu & Centered Hover-Play Cards */}
-      <div className="relative z-10 mt-4 w-full px-6 sm:px-10 lg:px-14">
+      {/* Full-Width Netflix-Style Menu & Zoom-on-Hover Cards */}
+      <div className="relative z-10 mt-10 w-full px-6 sm:mt-14 sm:px-10 lg:mt-16 lg:px-14">
         {/* Category Tabs + Rail Controls */}
         <div className="mb-4 flex items-center justify-between gap-4 border-b border-white/15 pb-3">
           <div className="flex items-center gap-7 overflow-x-auto">
@@ -513,20 +513,6 @@ export function NetflixHero() {
                   className="h-full w-full object-cover contrast-[1.12] saturate-[1.12] transition-transform duration-500 group-hover:scale-105"
                 />
 
-                {/* Auto-Playing Hover Preview Video */}
-                {isHovered && (
-                  <video
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    poster={item.image}
-                    className="absolute inset-0 h-full w-full object-cover"
-                  >
-                    <source src={item.previewVideo} type="video/mp4" />
-                  </video>
-                )}
-
                 {/* Bottom Gradient Inside Card */}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/20 to-transparent" />
 
@@ -537,14 +523,8 @@ export function NetflixHero() {
                   </span>
                 )}
 
-                {/* Top Right Quality / Preview Indicator */}
+                {/* Top Right Quality Indicator */}
                 <div className="pointer-events-none absolute top-3.5 right-3.5 flex items-center gap-1.5">
-                  {isHovered && (
-                    <span className="inline-flex items-center gap-1 rounded bg-black/80 px-2.5 py-1 text-[11px] font-bold text-[#ff4d57] backdrop-blur-sm">
-                      <VolumeX className="h-3.5 w-3.5" />
-                      PRÉVIA
-                    </span>
-                  )}
                   <span className="rounded bg-black/80 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
                     {item.quality}
                   </span>
