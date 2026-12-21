@@ -19,12 +19,14 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   });
 
   useEffect(() => {
+    const isDesktopPointer = window.matchMedia("(pointer: fine)").matches;
+    if (!isDesktopPointer) return;
+
     const lenis = new Lenis({
       duration: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       wheelMultiplier: 0.9,
-      touchMultiplier: 1.4,
     });
 
     window.__lenis = lenis;

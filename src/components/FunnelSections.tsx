@@ -205,7 +205,7 @@ export function FunnelSections() {
                 <div className="relative w-full">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] bg-gradient-to-tr from-[#6a46f0]/25 via-[#e50914]/15 to-[#6a46f0]/20 blur-3xl"
+                    className="pointer-events-none absolute -inset-8 -z-10 hidden rounded-[3rem] bg-gradient-to-tr from-[#6a46f0]/25 via-[#e50914]/15 to-[#6a46f0]/20 blur-3xl sm:block"
                   />
 
                   <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#09090d] p-2.5 shadow-[0_30px_90px_rgba(0,0,0,0.9)] ring-1 ring-white/5 sm:p-3">
@@ -215,6 +215,7 @@ export function FunnelSections() {
                         muted
                         loop
                         playsInline
+                        preload="metadata"
                         poster={`${BASE_PATH}/orbitaplay/app-demo.jpg`}
                         className="h-full w-full object-cover"
                       >
@@ -291,6 +292,8 @@ export function FunnelSections() {
                   <img
                     src={app.image}
                     alt={app.name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
 

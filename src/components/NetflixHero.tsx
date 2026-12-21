@@ -340,13 +340,14 @@ export function NetflixHero() {
         <AnimatePresence mode="sync">
           <motion.img
             key={activeItem.image}
-            src={activeItem.image}
+            src={activeItem.image.replace("/t/p/original/", "/t/p/w1280/")}
             alt={activeItem.title}
-            initial={{ opacity: 0, scale: 1.06 }}
+            decoding="async"
+            initial={{ opacity: 0, scale: 1.04 }}
             animate={{ opacity: 0.9, scale: 1.01 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.85, ease: "easeOut" }}
-            className="absolute inset-0 h-full w-full object-cover object-center contrast-[1.2] saturate-[1.2]"
+            transition={{ duration: 0.75, ease: "easeOut" }}
+            className="absolute inset-0 h-full w-full object-cover object-center contrast-[1.15] saturate-[1.15]"
           />
         </AnimatePresence>
 
@@ -508,9 +509,17 @@ export function NetflixHero() {
                     : "opacity-85 hover:opacity-100"
                 }`}
               >
-                {/* High-contrast Thumbnail Poster (w780 for instant card load; Hero uses native 4K original) */}
+                {/* High-contrast Thumbnail Poster (w500 on mobile, w780 on larger screens) */}
                 <img
-                  src={item.image.replace("/t/p/original/", "/t/p/w780/")}
+                  src={item.image.replace("/t/p/original/", "/t/p/w500/")}
+                  srcSet={
+                    item.image.includes("/t/p/original/")
+                      ? `${item.image.replace("/t/p/original/", "/t/p/w500/")} 500w, ${item.image.replace("/t/p/original/", "/t/p/w780/")} 780w`
+                      : undefined
+                  }
+                  sizes="(max-width: 640px) 260px, 390px"
+                  loading={idx < 3 ? "eager" : "lazy"}
+                  decoding="async"
                   alt={item.title}
                   className="h-full w-full object-cover contrast-[1.12] saturate-[1.12] transition-transform duration-500 group-hover:scale-105"
                 />
