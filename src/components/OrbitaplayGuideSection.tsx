@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, MessageCircle, Search } from "lucide-react";
 
-const BASE_PATH = "/fastplay-plus";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const WHATSAPP_NUMBER = "5511999999999";
 
 type DeviceTab =

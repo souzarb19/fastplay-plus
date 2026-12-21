@@ -4,7 +4,7 @@ import { scrollToSection } from "./Navbar";
 import { ReviewsSection } from "./ReviewsSection";
 import { ScrollReveal } from "./ScrollReveal";
 
-const BASE_PATH = "/fastplay-plus";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const steps = [
   {

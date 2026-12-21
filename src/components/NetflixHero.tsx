@@ -5,6 +5,8 @@ import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { scrollToSection } from "./Navbar";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 interface MediaItem {
   id: string;
   title: string;
@@ -69,8 +71,8 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Futebol Brasileiro · Ao Vivo",
       badge: "AO VIVO",
       quality: "4K",
-      image: "/fastplay-plus/sports/brasileirao.jpg",
-      logo: "/fastplay-plus/sports/logo-brasileirao.png",
+      image: `${BASE_PATH}/sports/brasileirao.jpg`,
+      logo: `${BASE_PATH}/sports/logo-brasileirao.png`,
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
   ],
@@ -184,8 +186,8 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Futebol Brasileiro · Ao Vivo",
       badge: "AO VIVO",
       quality: "4K",
-      image: "/fastplay-plus/sports/brasileirao.jpg",
-      logo: "/fastplay-plus/sports/logo-brasileirao.png",
+      image: `${BASE_PATH}/sports/brasileirao.jpg`,
+      logo: `${BASE_PATH}/sports/logo-brasileirao.png`,
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
     {
@@ -194,8 +196,8 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Campeonato Inglês · Ao Vivo",
       badge: "AO VIVO",
       quality: "4K HDR",
-      image: "/fastplay-plus/sports/premier-league.jpg",
-      logo: "/fastplay-plus/sports/logo-premier.png",
+      image: `${BASE_PATH}/sports/premier-league.jpg`,
+      logo: `${BASE_PATH}/sports/logo-premier.png`,
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
     {
@@ -204,8 +206,8 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Grande Prêmio · Ao Vivo",
       badge: "AO VIVO",
       quality: "4K HDR",
-      image: "/fastplay-plus/sports/f1.jpg",
-      logo: "/fastplay-plus/sports/logo-f1.png",
+      image: `${BASE_PATH}/sports/f1.jpg`,
+      logo: `${BASE_PATH}/sports/logo-f1.png`,
       previewVideo: "https://assets.mixkit.co/videos/35540/35540-720.mp4",
     },
     {
@@ -214,8 +216,8 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Basquete · Temporada Regular",
       badge: "AO VIVO",
       quality: "4K",
-      image: "/fastplay-plus/sports/nba.jpg",
-      logo: "/fastplay-plus/sports/logo-nba.png",
+      image: `${BASE_PATH}/sports/nba.jpg`,
+      logo: `${BASE_PATH}/sports/logo-nba.png`,
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
     {
@@ -224,7 +226,7 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Tênis Internacional · Ao Vivo",
       badge: "AO VIVO",
       quality: "FULL HD",
-      image: "/fastplay-plus/sports/grand-slam.jpg",
+      image: `${BASE_PATH}/sports/grand-slam.jpg`,
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
     {
@@ -233,8 +235,8 @@ const catalogByCategory: Record<CategoryKey, MediaItem[]> = {
       meta: "Liga dos Campeões · Ao Vivo",
       badge: "AO VIVO",
       quality: "4K HDR",
-      image: "/fastplay-plus/sports/champions-league.jpg",
-      logo: "/fastplay-plus/sports/logo-champions.png",
+      image: `${BASE_PATH}/sports/champions-league.jpg`,
+      logo: `${BASE_PATH}/sports/logo-champions.png`,
       previewVideo: "https://assets.mixkit.co/videos/9585/9585-720.mp4",
     },
   ],
