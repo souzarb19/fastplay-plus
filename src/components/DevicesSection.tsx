@@ -34,7 +34,7 @@ export function DevicesSection() {
   return (
     <section
       id="dispositivos"
-      className="scroll-mt-24 border-t border-white/10 py-28 sm:py-36"
+      className="scroll-mt-24 border-t border-white/10 py-16 sm:py-28 lg:py-32"
     >
       <div className="w-full px-6 sm:px-10 lg:px-14">
         {/* Hero-Scale Left-Aligned Header */}
@@ -50,7 +50,7 @@ export function DevicesSection() {
             <span>Compatibilidade total · Orbitaplay</span>
           </div>
 
-          <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl lg:leading-[1.04]">
+          <h2 className="mt-6 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.04]">
             Assista em qualquer tela.
           </h2>
 

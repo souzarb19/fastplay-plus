@@ -135,7 +135,7 @@ export function ChannelGuideSection() {
   }, [selectedCategory, query]);
 
   return (
-    <section id="grade" className="border-t border-white/10 py-24 sm:py-32">
+    <section id="grade" className="border-t border-white/10 py-16 sm:py-28">
       <div className="w-full px-6 sm:px-10 lg:px-14">
         {/* Header */}
         <motion.div

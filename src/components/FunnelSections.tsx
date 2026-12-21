@@ -125,9 +125,9 @@ export function FunnelSections() {
   return (
     <>
       {/* How It Works — Full-Width Hero-Scale Showcase with Official Orbitaplay Smart TV */}
-      <section id="como-funciona" className="border-t border-white/10 py-28 sm:py-36">
+      <section id="como-funciona" className="overflow-hidden border-t border-white/10 py-16 sm:py-28 lg:py-32">
         <div className="w-full px-6 sm:px-10 lg:px-14">
-          <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             {/* Left Column: Far-Left Large Hero-Scale Copy & 3 Steps */}
             <div className="lg:col-span-5">
               <ScrollReveal>
@@ -145,7 +145,7 @@ export function FunnelSections() {
                   <span>App Recomendado · Orbitaplay</span>
                 </a>
 
-                <h2 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl lg:leading-[1.04]">
+                <h2 className="mt-6 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.04]">
                   Como funciona na prática.
                 </h2>
 
@@ -286,7 +286,7 @@ export function FunnelSections() {
                   key={app.id}
                   type="button"
                   onClick={() => openAppModal(app)}
-                  className="group relative aspect-video w-[300px] shrink-0 cursor-pointer overflow-hidden rounded-2xl text-left transition-all duration-300 hover:z-10 hover:scale-[1.03] sm:w-[370px] lg:w-[440px]"
+                  className="group relative aspect-video w-[270px] shrink-0 cursor-pointer overflow-hidden rounded-2xl text-left transition-all duration-300 hover:z-10 hover:scale-[1.03] sm:w-[370px] lg:w-[440px]"
                 >
                   <img
                     src={app.image}

@@ -51,9 +51,9 @@ export function SavingsCalculatorSection() {
         : "Mensal · 1 Tela (R$ 27,89/mês)";
 
   return (
-    <section id="economia" className="border-t border-white/10 py-28 sm:py-36">
+    <section id="economia" className="border-t border-white/10 py-16 sm:py-28 lg:py-32">
       <div className="w-full px-6 sm:px-10 lg:px-14">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Checkboxes */}
           <div className="lg:col-span-6">
             <motion.div
@@ -67,7 +67,7 @@ export function SavingsCalculatorSection() {
                 <span>Economia Real</span>
               </div>
 
-              <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.06]">
+              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.06]">
                 Compare e veja quanto você economiza.
               </h2>
 

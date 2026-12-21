@@ -11,7 +11,7 @@ import { SavingsCalculatorSection } from "@/components/SavingsCalculatorSection"
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 
-const WHATSAPP_NUMBER = "5511999999999";
+const WHATSAPP_NUMBER = "5511956784759";
 
 function getWhatsAppLink() {
   const text = "Olá! Quero saber mais sobre os planos da FastPlay+.";
@@ -20,7 +20,7 @@ function getWhatsAppLink() {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen overflow-x-clip bg-black text-white">
       {/* Streaming Top Navbar — Smooth Centered Section Navigation */}
       <Navbar />
 
@@ -38,7 +38,7 @@ export default function Home() {
         <SavingsCalculatorSection />
 
         {/* Pricing Plans — Compact & Centered with Focal Middle Card */}
-        <section id="planos" className="scroll-mt-20 border-t border-white/10 py-20 sm:py-24">
+        <section id="planos" className="scroll-mt-20 border-t border-white/10 py-16 sm:py-24">
           <div className="px-6">
             <PricingSection />
           </div>
@@ -51,7 +51,7 @@ export default function Home() {
         <OrbitaplayGuideSection />
 
         {/* FAQ */}
-        <section id="faq" className="border-t border-white/10 py-24">
+        <section id="faq" className="border-t border-white/10 py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-6">
             <ScrollReveal>
               <div className="mx-auto mb-12 max-w-xl text-center">
@@ -67,7 +67,7 @@ export default function Home() {
         </section>
 
         {/* Final CTA */}
-        <section className="border-t border-white/10 py-24 text-center">
+        <section className="border-t border-white/10 py-16 text-center sm:py-24">
           <div className="mx-auto max-w-2xl px-6">
             <ScrollReveal>
               <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">

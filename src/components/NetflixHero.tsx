@@ -334,7 +334,7 @@ export function NetflixHero() {
   }
 
   return (
-    <section className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden pt-24 pb-8 sm:pt-28">
+    <section className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden pt-20 pb-6 sm:pt-28 sm:pb-8">
       {/* Full-Bleed Auto-Rotating High-Contrast Backdrop */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-black">
         <AnimatePresence mode="sync">
@@ -426,10 +426,10 @@ export function NetflixHero() {
       </div>
 
       {/* Full-Width Netflix-Style Menu & Zoom-on-Hover Cards */}
-      <div className="relative z-10 mt-10 w-full px-6 sm:mt-14 sm:px-10 lg:mt-16 lg:px-14">
+      <div className="relative z-10 mt-8 w-full px-6 sm:mt-14 sm:px-10 lg:mt-16 lg:px-14">
         {/* Category Tabs + Rail Controls */}
         <div className="mb-4 flex items-center justify-between gap-4 border-b border-white/15 pb-3">
-          <div className="flex items-center gap-7 overflow-x-auto">
+          <div className="flex items-center gap-5 overflow-x-auto [scrollbar-width:none] sm:gap-7 [&::-webkit-scrollbar]:hidden">
             {categories.map((cat) => {
               const isActive = cat === activeCategory;
               return (
@@ -502,7 +502,7 @@ export function NetflixHero() {
                     setHoveredId(item.id);
                   }
                 }}
-                className={`group relative aspect-video w-[290px] shrink-0 cursor-pointer overflow-hidden rounded-2xl text-left transition-all duration-300 hover:z-20 hover:scale-[1.04] sm:w-[340px] lg:w-[390px] ${
+                className={`group relative aspect-video w-[260px] shrink-0 cursor-pointer overflow-hidden rounded-2xl text-left transition-all duration-300 hover:z-20 hover:scale-[1.04] sm:w-[340px] lg:w-[390px] ${
                   isSelected
                     ? "opacity-100 shadow-2xl shadow-black"
                     : "opacity-85 hover:opacity-100"

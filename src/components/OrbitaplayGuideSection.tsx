@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { CheckCircle2, MessageCircle, Search } from "lucide-react";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
-const WHATSAPP_NUMBER = "5511999999999";
+const WHATSAPP_NUMBER = "5511956784759";
 
 type DeviceTab =
   | "Samsung TV"
@@ -80,7 +80,7 @@ export function OrbitaplayGuideSection() {
   )}`;
 
   return (
-    <section id="guia-instalacao" className="border-t border-white/10 py-28 sm:py-36">
+    <section id="guia-instalacao" className="border-t border-white/10 py-16 sm:py-28 lg:py-32">
       <div className="w-full px-6 sm:px-10 lg:px-14">
         {/* Header */}
         <motion.div
@@ -98,7 +98,7 @@ export function OrbitaplayGuideSection() {
             <span>Guia Rápido · Orbitaplay</span>
           </div>
 
-          <h2 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
             Configure na sua TV em 30 segundos.
           </h2>
 

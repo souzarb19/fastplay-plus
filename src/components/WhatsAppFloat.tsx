@@ -2,7 +2,7 @@
 
 import { MessageCircle } from "lucide-react";
 
-const WHATSAPP_NUMBER = "5511999999999";
+const WHATSAPP_NUMBER = "5511956784759";
 
 export function WhatsAppFloat() {
   const link = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(

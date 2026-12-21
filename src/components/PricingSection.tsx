@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Check, Laptop, Monitor, ShieldCheck, Smartphone, Star, Tv, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
-const WHATSAPP_NUMBER = "5511999999999";
+const WHATSAPP_NUMBER = "5511956784759";
 
 interface PlanTier {
   oldPrice: number;
