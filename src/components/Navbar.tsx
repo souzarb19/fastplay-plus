@@ -19,6 +19,8 @@ export function scrollToSection(id: string, block: ScrollLogicalPosition = "cent
   window.history.replaceState(null, "", `#${id}`);
 }
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-black/90 via-black/55 to-transparent backdrop-blur-sm">
@@ -33,10 +35,14 @@ export function Navbar() {
               window.scrollTo({ top: 0, behavior: "smooth" });
             }
           }}
-          className="flex items-center gap-1.5 text-xl font-black tracking-tighter uppercase"
+          aria-label="FASTPLAY+ Início"
+          className="flex items-center"
         >
-          <span className="text-white">FASTPLAY</span>
-          <span className="text-[#e50914]">+</span>
+          <img
+            src={`${BASE_PATH}/logo.png`}
+            alt="FASTPLAY +"
+            className="h-5 w-auto sm:h-6"
+          />
         </a>
 
         <nav className="hidden items-center gap-8 text-sm font-medium text-neutral-300 md:flex">
