@@ -10,9 +10,26 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://fastplayplus.com"),
   title: "FASTPLAY+",
   description:
     "Assista a canais ao vivo, esportes, filmes e séries com estabilidade, qualidade 4K e serviço 100% legalizado. Compatível com Smart TV, celular, Fire Stick e computador.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "https://fastplayplus.com/",
+    siteName: "FASTPLAY+",
+    title: "FASTPLAY+ | Filmes, Séries e TV ao Vivo em 4K",
+    description:
+      "Assista a canais ao vivo, esportes, filmes e séries com estabilidade, qualidade 4K e ativação em 5 minutos.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
