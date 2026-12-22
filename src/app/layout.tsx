@@ -25,6 +25,24 @@ export const metadata: Metadata = {
     title: "FASTPLAY+ | Filmes, Séries e TV ao Vivo em 4K",
     description:
       "Assista a canais ao vivo, esportes, filmes e séries com estabilidade, qualidade 4K e ativação em 5 minutos.",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1280,
+        height: 720,
+        alt: "FASTPLAY+ | Filmes, Séries e TV ao Vivo em 4K",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FASTPLAY+ | Filmes, Séries e TV ao Vivo em 4K",
+    description:
+      "Assista a canais ao vivo, esportes, filmes e séries com estabilidade, qualidade 4K e ativação em 5 minutos.",
+    images: ["/og-image.jpg"],
+  },
+  icons: {
+    apple: "/apple-icon.jpg",
   },
   robots: {
     index: true,
