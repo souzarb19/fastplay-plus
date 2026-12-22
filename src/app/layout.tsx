@@ -42,6 +42,11 @@ export const metadata: Metadata = {
     images: ["/og-image.jpg"],
   },
   icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png", sizes: "64x64" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    shortcut: "/favicon.ico",
     apple: "/apple-icon.jpg",
   },
   robots: {
