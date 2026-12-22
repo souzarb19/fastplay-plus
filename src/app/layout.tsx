@@ -10,7 +10,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "FastPlay+ | TV por Internet 100% Legalizada em Alta Definição",
+  title: "FASTPLAY+",
   description:
     "Assista a canais ao vivo, esportes, filmes e séries com estabilidade, qualidade 4K e serviço 100% legalizado. Compatível com Smart TV, celular, Fire Stick e computador.",
 };
